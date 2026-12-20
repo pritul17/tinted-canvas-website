@@ -12,12 +12,12 @@ export const meta = () =>
     path: '/shop',
     image: '/og.jpg',
     description:
-      'All handmade pieces by Radhika Vaishnav: Lippan mirror art, spiritual kundan art, reusable rangoli and paintings. Made to order, delivered across India. Try any piece on your own wall.',
+      'All handmade pieces by Radhika Vaishnav: Lippan mirror art, spiritual kundan art, reusable rangoli and paintings. Made to order, delivered across India. Try any piece at your home first.',
   })
 
 const catOf = Object.fromEntries(categories.map((c) => [c.slug, c]))
 const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]))
-const canPreview = (p) => p.kind !== 'photo' // only cleanly cut pieces can be placed on a wall
+const canPreview = (p) => Boolean(p.place) // pieces with a clean cut-out can be tried at home
 
 const Arrow = () => <svg width="12" height="12" aria-hidden="true"><use href="#ar" /></svg>
 const WaIcon = () => <svg width="20" height="20" aria-hidden="true"><use href="#wa" /></svg>
@@ -80,7 +80,7 @@ function QuickView({ p, onClose, onStep, onWall }) {
             <a className="btn wa big" href={waLink(pieceMessage(p, cat.name))} target="_blank" rel="noopener"><WaIcon /> Enquire on WhatsApp</a>
             {canPreview(p) && (
               <button className="btn l big" onClick={() => onWall(p)}>
-                <span className="wall-ico" aria-hidden="true">▣</span> See it on your wall
+                <span className="wall-ico" aria-hidden="true">✦</span> Try it at your home
               </button>
             )}
           </div>
@@ -92,22 +92,35 @@ function QuickView({ p, onClose, onStep, onWall }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Wall preview: place the real piece on a photo of your wall          */
+/* Try at your home: place the real piece on a wall or a floor         */
 /* ------------------------------------------------------------------ */
-const ROOMS = [
-  { id: 'living', name: 'Living room', src: '/media/scn/home.webp' },
-  { id: 'pooja', name: 'Pooja room', src: '/media/scn/pooja.webp' },
-]
+const SCENES = {
+  wall: [
+    { id: 'living', name: 'Living room', src: '/media/scn/home.webp', x: 50, y: 34 },
+    { id: 'pooja', name: 'Pooja room', src: '/media/scn/pooja.webp', x: 62, y: 36 },
+  ],
+  floor: [
+    { id: 'living', name: 'Living room', src: '/media/scn/home.webp', x: 48, y: 86 },
+    { id: 'pooja', name: 'Pooja room', src: '/media/scn/pooja.webp', x: 46, y: 94 },
+  ],
+}
+const startSize = (p) => (p.place === 'floor' ? 16 : p.kind === 'canvas' ? 20 : 18)
 
-function WallPreview({ p, onClose }) {
+function TryAtHome({ initial, onClose, onPiece }) {
   useLockScroll(true)
-  const [bg, setBg] = useState(ROOMS[0].src)
+  const [p, setP] = useState(initial)
+  const mode = p.place
+  const [scene, setScene] = useState(SCENES[mode][0])
   const [own, setOwn] = useState(null) // object URL of the visitor's photo
-  const [pos, setPos] = useState({ x: 50, y: 34 }) // centre of the piece, % of the stage
-  const [size, setSize] = useState(p.kind === 'canvas' ? 20 : 18) // width, % of the stage
+  const [usingOwn, setUsingOwn] = useState(false)
+  const [pos, setPos] = useState({ x: scene.x, y: scene.y })
+  const [size, setSize] = useState(startSize(initial))
+  const [tilt, setTilt] = useState(0.42) // floor only: how flat the piece lies
   const stage = useRef(null)
   const drag = useRef(null)
   const cat = catOf[p.category]
+  const img = p.tryImg || p.img
+  const bg = usingOwn && own ? own : scene.src
 
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose()
@@ -116,11 +129,19 @@ function WallPreview({ p, onClose }) {
   }, [onClose])
   useEffect(() => () => own && URL.revokeObjectURL(own), [own])
 
+  const choose = (np) => {
+    const sc = SCENES[np.place].find((x) => x.id === scene.id) || SCENES[np.place][0]
+    setP(np); setScene(sc); setSize(startSize(np))
+    setPos(usingOwn ? { x: 50, y: np.place === 'floor' ? 75 : 40 } : { x: sc.x, y: sc.y })
+    onPiece(np)
+  }
+  const pickScene = (sc) => { setUsingOwn(false); setScene(sc); setPos({ x: sc.x, y: sc.y }) }
   const onFile = (e) => {
     const f = e.target.files?.[0]
     if (!f) return
-    const url = URL.createObjectURL(f) // stays on the device, nothing is uploaded
-    setOwn(url); setBg(url); setPos({ x: 50, y: 42 })
+    setOwn(URL.createObjectURL(f)) // stays on the device, nothing is uploaded
+    setUsingOwn(true)
+    setPos({ x: 50, y: mode === 'floor' ? 75 : 40 })
   }
   const down = (e) => {
     e.preventDefault()
@@ -141,60 +162,85 @@ function WallPreview({ p, onClose }) {
 
   const download = async () => {
     const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src })
-    const [b, a] = await Promise.all([load(bg), load(p.img)])
+    const [b, a] = await Promise.all([load(bg), load(img)])
     const W = Math.min(1600, b.naturalWidth), H = Math.round(W * (b.naturalHeight / b.naturalWidth))
     const c = document.createElement('canvas'); c.width = W; c.height = H
     const g = c.getContext('2d')
     g.drawImage(b, 0, 0, W, H)
     const pw = (size / 100) * W, ph = pw * (a.naturalHeight / a.naturalWidth)
+    const cx = (pos.x / 100) * W, cy = (pos.y / 100) * H
     g.save()
-    g.shadowColor = 'rgba(30,15,5,.45)'; g.shadowBlur = pw * 0.08; g.shadowOffsetX = pw * 0.03; g.shadowOffsetY = pw * 0.07
-    g.drawImage(a, (pos.x / 100) * W - pw / 2, (pos.y / 100) * H - ph / 2, pw, ph)
+    g.translate(cx, cy)
+    if (mode === 'floor') {
+      g.scale(1, tilt)
+      g.shadowColor = 'rgba(20,10,5,.5)'; g.shadowBlur = pw * 0.06; g.shadowOffsetY = pw * 0.05
+    } else {
+      g.shadowColor = 'rgba(30,15,5,.45)'; g.shadowBlur = pw * 0.08; g.shadowOffsetX = pw * 0.03; g.shadowOffsetY = pw * 0.07
+    }
+    g.drawImage(a, -pw / 2, -ph / 2, pw, ph)
     g.restore()
-    g.font = `600 ${Math.round(W * 0.016)}px sans-serif`; g.fillStyle = 'rgba(255,255,255,.85)'; g.textAlign = 'right'
+    g.font = `600 ${Math.round(W * 0.016)}px sans-serif`; g.fillStyle = 'rgba(255,255,255,.88)'; g.textAlign = 'right'
     g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 6
     g.fillText(`${p.name} · Tinted Canvas · Art by Radhika`, W - W * 0.02, H - W * 0.02)
     c.toBlob((blob) => {
       const u = URL.createObjectURL(blob)
-      const l = document.createElement('a'); l.href = u; l.download = `tinted-canvas-${p.slug}-on-my-wall.jpg`; l.click()
+      const l = document.createElement('a'); l.href = u; l.download = `tinted-canvas-${p.slug}-at-my-home.jpg`; l.click()
       setTimeout(() => URL.revokeObjectURL(u), 2000)
     }, 'image/jpeg', 0.9)
   }
 
-  const msg = pieceMessage(p, cat.name).replace('Could you share', 'I tried it on my wall with the website preview. Could you share')
+  const msg = pieceMessage(p, cat.name).replace('Could you share', 'I tried it at my home with the website preview. Could you share')
+  const tryable = products.filter((x) => x.place)
 
   return (
-    <div className="wp" role="dialog" aria-modal="true" aria-label={`See ${p.name} on your wall`}>
+    <div className="wp" role="dialog" aria-modal="true" aria-label={`Try ${p.name} at your home`}>
       <div className="wp-box">
         <header className="wp-head">
-          <div><small className="cat">Wall preview</small><h2>{p.name} on your wall</h2></div>
+          <div><small className="cat">Try at your home</small><h2>{p.name} {mode === 'floor' ? 'on your floor' : 'on your wall'}</h2></div>
           <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
         </header>
+        <div className="wp-pieces" role="listbox" aria-label="Choose a piece">
+          {tryable.map((x) => (
+            <button key={x.slug} role="option" aria-selected={x.slug === p.slug} className={x.slug === p.slug ? 'on' : ''}
+                    onClick={() => choose(x)} title={x.name} style={{ '--t': catOf[x.category].tint }}>
+              <img src={x.tryImg || x.img} alt={x.name} />
+            </button>
+          ))}
+        </div>
         <div className="wp-stage" ref={stage} onWheel={wheel}>
-          <img className="wp-bg" src={bg} alt="Your wall" draggable="false" />
+          <img className="wp-bg" src={bg} alt="Your room" draggable="false" />
           <div
-            className="wp-piece"
-            style={{ left: `${pos.x}%`, top: `${pos.y}%`, width: `${size}%` }}
+            className={`wp-piece ${mode}`}
+            style={{ left: `${pos.x}%`, top: `${pos.y}%`, width: `${size}%`, '--tilt': tilt }}
             onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
           >
-            <img src={p.img} alt={p.name} draggable="false" className={p.kind} />
+            <div className="wp-flat">
+              <img src={img} alt={p.name} draggable="false" className={p.kind} />
+            </div>
             <i className="h h1" /><i className="h h2" /><i className="h h3" /><i className="h h4" />
           </div>
           <span className="wp-hint">Drag to move</span>
         </div>
         <div className="wp-ctrl">
           <div className="wp-rooms">
-            {ROOMS.map((r) => (
-              <button key={r.id} className={bg === r.src ? 'on' : ''} onClick={() => { setBg(r.src); setPos({ x: 50, y: 34 }) }}>{r.name}</button>
+            {SCENES[mode].map((r) => (
+              <button key={r.id} className={!usingOwn && scene.id === r.id ? 'on' : ''} onClick={() => pickScene(r)}>{r.name}</button>
             ))}
-            <label className={`up ${own && bg === own ? 'on' : ''}`}>
+            <label className={`up ${usingOwn ? 'on' : ''}`}>
               <input type="file" accept="image/*" capture="environment" onChange={onFile} />
-              📷 Your wall
+              📷 {mode === 'floor' ? 'Your floor' : 'Your wall'}
             </label>
           </div>
-          <label className="wp-size">Size
-            <input type="range" min="6" max="70" step="0.5" value={size} onChange={(e) => setSize(+e.target.value)} />
-          </label>
+          <div className="wp-sliders">
+            <label className="wp-size">Size
+              <input type="range" min="6" max="70" step="0.5" value={size} onChange={(e) => setSize(+e.target.value)} />
+            </label>
+            {mode === 'floor' && (
+              <label className="wp-size">Angle
+                <input type="range" min="0.25" max="1" step="0.01" value={tilt} onChange={(e) => setTilt(+e.target.value)} />
+              </label>
+            )}
+          </div>
           <div className="wp-acts">
             <button className="btn l" onClick={download}>Download image</button>
             <a className="btn wa" href={waLink(msg)} target="_blank" rel="noopener"><WaIcon /> Enquire on WhatsApp</a>
@@ -216,7 +262,9 @@ export default function Shop() {
     const q = new URLSearchParams(location.search)
     const c = q.get('c'), p = bySlug[q.get('p')]
     if (c && catOf[c]) setFilter(c)
-    if (p) { if (q.get('wall') && canPreview(p)) setWall(p); else setOpen(p) }
+    const tryIt = q.get('try') || q.get('wall')
+    if (tryIt) setWall(p && canPreview(p) ? p : bySlug['jagannath'])
+    else if (p) setOpen(p)
     return initChrome()
   }, [])
 
@@ -234,8 +282,9 @@ export default function Shop() {
       return n
     })
   }, [shown])
-  const openWall = (p) => { setOpen(null); setWall(p); setQuery({ p: p.slug, wall: '1' }) }
-  const closeWall = useCallback(() => { setWall(null); setQuery({ p: null, wall: null }) }, [])
+  const openWall = (p) => { setOpen(null); setWall(p); setQuery({ p: p.slug, try: '1', wall: null }) }
+  const closeWall = useCallback(() => { setWall(null); setQuery({ p: null, try: null, wall: null }) }, [])
+  const tryPiece = useCallback((np) => setQuery({ p: np.slug }), [])
 
   return (
     <>
@@ -244,12 +293,15 @@ export default function Shop() {
         <section className="shop-head">
           <span className="eyebrow">Shop</span>
           <h1>All pieces, <span className="serif">made to order.</span></h1>
-          <p>Every piece is handmade by Radhika when you order it, so sizes and colours can be adjusted. Tap a piece to see it up close, or try it on your own wall.</p>
+          <p>Every piece is handmade by Radhika when you order it, so sizes and colours can be adjusted. Tap a piece to see it up close, or try it at your home first.</p>
+          <div className="shop-try">
+            <button className="btn p big" onClick={() => openWall(bySlug['jagannath'])}>✦ Try at your home <i><Arrow /></i></button>
+            <span>Place any piece on your wall, or rangoli on your floor</span>
+          </div>
           <ul className="shop-facts">
             <li><b>{products.length}</b> pieces</li>
             <li><b>100%</b> handmade</li>
             <li><b>Pan-India</b> delivery</li>
-            <li className="new"><b>New</b> Wall preview</li>
           </ul>
         </section>
         <div className="wave" aria-hidden="true" style={{ background: 'var(--band)' }}>
@@ -274,7 +326,7 @@ export default function Shop() {
                  onClick={(e) => { e.preventDefault(); show(p) }}>
                 <div className={`im ${p.kind}`} style={{ '--t': catOf[p.category].tint }}>
                   {p.badge && <span className="badge">{p.badge}</span>}
-                  {canPreview(p) && <span className="wall-tag">Wall preview</span>}
+                  {canPreview(p) && <span className="wall-tag">Try at home</span>}
                   <img src={p.img} alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} loading="lazy" />
                 </div>
                 <div className="ct">
@@ -307,7 +359,7 @@ export default function Shop() {
       </main>
       <div dangerouslySetInnerHTML={{ __html: bottomHtml }} />
       {open && <QuickView p={open} onClose={close} onStep={step} onWall={openWall} />}
-      {wall && <WallPreview p={wall} onClose={closeWall} />}
+      {wall && <TryAtHome initial={wall} onClose={closeWall} onPiece={tryPiece} />}
     </>
   )
 }

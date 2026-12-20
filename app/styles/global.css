@@ -768,3 +768,23 @@ form.f .btn.wa.big{justify-self:stretch;justify-content:center;grid-column:1/-1}
   .wallx-demo{order:-1}
 }
 .qv .badge{background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:999px;font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- Try at your home ---------- */
+.nav a.nav-try{color:#F3A6C1}
+.nav-try em{font:700 9.5px/1 Inter,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:4px 6px;margin-left:6px;vertical-align:2px}
+.mmenu a.big.try{color:#F3A6C1}
+.shop-try{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px}
+.shop-try span{color:var(--band-text2);font-size:14px}
+.wallx.up{padding-top:0}
+.wp-pieces{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.wp-pieces::-webkit-scrollbar{display:none}
+.wp-pieces button{flex:none;width:64px;height:64px;border-radius:14px;background:var(--t);border:2px solid transparent;display:grid;place-items:center;padding:6px;transition:border-color .2s,transform .2s}
+.wp-pieces button img{max-width:100%;max-height:100%;object-fit:contain}
+.wp-pieces button.on{border-color:var(--accent);transform:translateY(-2px)}
+.wp-flat{transform:none;transform-origin:50% 50%}
+.wp-piece.floor .wp-flat{transform:scaleY(var(--tilt))}
+.wp-piece.floor img{filter:drop-shadow(0 1.2vw .9vw rgba(20,10,5,.5))}
+.wp-piece.floor::after,.wp-piece.floor .h{display:none}
+.wp-piece.floor .wp-flat{outline:1.5px dashed rgba(255,255,255,.9);outline-offset:4px}
+.wp-sliders{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:900px){.wp-pieces button{width:54px;height:54px}.wp-sliders{flex-direction:column;gap:8px}}
