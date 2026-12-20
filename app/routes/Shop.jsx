@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { seo } from '../lib/seo'
 import { categories, products } from '../data/products'
+import { waLink, pieceMessage } from '../lib/whatsapp'
 import topHtml from '../partials/top.html?raw'
 import bottomHtml from '../partials/bottom.html?raw'
 import { initChrome } from '../partials/chrome'
@@ -11,33 +12,230 @@ export const meta = () =>
     path: '/shop',
     image: '/og.jpg',
     description:
-      'All handmade pieces by Radhika: Lippan mirror art, spiritual kundan art, reusable rangoli and paintings. Made to order, delivered across India. Prices on enquiry.',
+      'All handmade pieces by Radhika Vaishnav: Lippan mirror art, spiritual kundan art, reusable rangoli and paintings. Made to order, delivered across India. Try any piece on your own wall.',
   })
 
 const catOf = Object.fromEntries(categories.map((c) => [c.slug, c]))
-const enquireHref = (p) =>
-  `/?piece=${encodeURIComponent(p.name)}&type=${encodeURIComponent(catOf[p.category].type)}#enquire`
+const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]))
+const canPreview = (p) => p.kind !== 'photo' // only cleanly cut pieces can be placed on a wall
 
-function Arrow() {
-  return <svg width="12" height="12" aria-hidden="true"><use href="#ar" /></svg>
+const Arrow = () => <svg width="12" height="12" aria-hidden="true"><use href="#ar" /></svg>
+const WaIcon = () => <svg width="20" height="20" aria-hidden="true"><use href="#wa" /></svg>
+
+function setQuery(params) {
+  const q = new URLSearchParams(location.search)
+  Object.entries(params).forEach(([k, v]) => (v ? q.set(k, v) : q.delete(k)))
+  const s = q.toString()
+  history.replaceState(null, '', '/shop' + (s ? '?' + s : ''))
 }
 
+function useLockScroll(on) {
+  useEffect(() => {
+    if (!on) return
+    const el = document.documentElement
+    const prev = el.style.overflow
+    el.style.overflow = 'hidden'
+    return () => { el.style.overflow = prev }
+  }, [on])
+}
+
+/* ------------------------------------------------------------------ */
+/* Quick view: one piece, big image, one clear action                  */
+/* ------------------------------------------------------------------ */
+function QuickView({ p, onClose, onStep, onWall }) {
+  useLockScroll(true)
+  useEffect(() => {
+    const k = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') onStep(1)
+      if (e.key === 'ArrowLeft') onStep(-1)
+    }
+    addEventListener('keydown', k)
+    return () => removeEventListener('keydown', k)
+  }, [onClose, onStep])
+  const cat = catOf[p.category]
+  return (
+    <div className="qv" role="dialog" aria-modal="true" aria-label={p.name} onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="qv-box" key={p.slug}>
+        <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
+        <div className={`qv-im im ${p.kind}`} style={{ '--t': cat.tint }}>
+          {p.badge && <span className="badge">{p.badge}</span>}
+          <img src={p.img} alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
+          <div className="qv-nav">
+            <button onClick={() => onStep(-1)} aria-label="Previous piece">←</button>
+            <button onClick={() => onStep(1)} aria-label="Next piece">→</button>
+          </div>
+        </div>
+        <div className="qv-tx">
+          <small className="cat">{cat.name}</small>
+          <h2>{p.name}</h2>
+          <p className="detail">{p.detail}</p>
+          <p>{p.desc}</p>
+          <ul className="qv-facts">
+            <li><b>Made to order</b>Size and colours can be adjusted</li>
+            <li><b>Price on enquiry</b>Radhika replies with price and timeline</li>
+            <li><b>Pan-India delivery</b>Packed safely, shipped to your door</li>
+          </ul>
+          <div className="qv-acts">
+            <a className="btn wa big" href={waLink(pieceMessage(p, cat.name))} target="_blank" rel="noopener"><WaIcon /> Enquire on WhatsApp</a>
+            {canPreview(p) && (
+              <button className="btn l big" onClick={() => onWall(p)}>
+                <span className="wall-ico" aria-hidden="true">▣</span> See it on your wall
+              </button>
+            )}
+          </div>
+          <a className="qv-form" href={`/?piece=${encodeURIComponent(p.name)}&type=${encodeURIComponent(cat.type)}#enquire`}>Prefer a form? Fill the enquiry form</a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Wall preview: place the real piece on a photo of your wall          */
+/* ------------------------------------------------------------------ */
+const ROOMS = [
+  { id: 'living', name: 'Living room', src: '/media/scn/home.webp' },
+  { id: 'pooja', name: 'Pooja room', src: '/media/scn/pooja.webp' },
+]
+
+function WallPreview({ p, onClose }) {
+  useLockScroll(true)
+  const [bg, setBg] = useState(ROOMS[0].src)
+  const [own, setOwn] = useState(null) // object URL of the visitor's photo
+  const [pos, setPos] = useState({ x: 50, y: 34 }) // centre of the piece, % of the stage
+  const [size, setSize] = useState(p.kind === 'canvas' ? 20 : 18) // width, % of the stage
+  const stage = useRef(null)
+  const drag = useRef(null)
+  const cat = catOf[p.category]
+
+  useEffect(() => {
+    const k = (e) => e.key === 'Escape' && onClose()
+    addEventListener('keydown', k)
+    return () => removeEventListener('keydown', k)
+  }, [onClose])
+  useEffect(() => () => own && URL.revokeObjectURL(own), [own])
+
+  const onFile = (e) => {
+    const f = e.target.files?.[0]
+    if (!f) return
+    const url = URL.createObjectURL(f) // stays on the device, nothing is uploaded
+    setOwn(url); setBg(url); setPos({ x: 50, y: 42 })
+  }
+  const down = (e) => {
+    e.preventDefault()
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { sx: e.clientX, sy: e.clientY, x: pos.x, y: pos.y }
+  }
+  const move = (e) => {
+    if (!drag.current) return
+    const r = stage.current.getBoundingClientRect()
+    const d = drag.current
+    setPos({
+      x: Math.min(98, Math.max(2, d.x + ((e.clientX - d.sx) / r.width) * 100)),
+      y: Math.min(98, Math.max(2, d.y + ((e.clientY - d.sy) / r.height) * 100)),
+    })
+  }
+  const up = () => { drag.current = null }
+  const wheel = (e) => setSize((s) => Math.min(70, Math.max(6, s - e.deltaY * 0.02)))
+
+  const download = async () => {
+    const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src })
+    const [b, a] = await Promise.all([load(bg), load(p.img)])
+    const W = Math.min(1600, b.naturalWidth), H = Math.round(W * (b.naturalHeight / b.naturalWidth))
+    const c = document.createElement('canvas'); c.width = W; c.height = H
+    const g = c.getContext('2d')
+    g.drawImage(b, 0, 0, W, H)
+    const pw = (size / 100) * W, ph = pw * (a.naturalHeight / a.naturalWidth)
+    g.save()
+    g.shadowColor = 'rgba(30,15,5,.45)'; g.shadowBlur = pw * 0.08; g.shadowOffsetX = pw * 0.03; g.shadowOffsetY = pw * 0.07
+    g.drawImage(a, (pos.x / 100) * W - pw / 2, (pos.y / 100) * H - ph / 2, pw, ph)
+    g.restore()
+    g.font = `600 ${Math.round(W * 0.016)}px sans-serif`; g.fillStyle = 'rgba(255,255,255,.85)'; g.textAlign = 'right'
+    g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 6
+    g.fillText(`${p.name} · Tinted Canvas · Art by Radhika`, W - W * 0.02, H - W * 0.02)
+    c.toBlob((blob) => {
+      const u = URL.createObjectURL(blob)
+      const l = document.createElement('a'); l.href = u; l.download = `tinted-canvas-${p.slug}-on-my-wall.jpg`; l.click()
+      setTimeout(() => URL.revokeObjectURL(u), 2000)
+    }, 'image/jpeg', 0.9)
+  }
+
+  const msg = pieceMessage(p, cat.name).replace('Could you share', 'I tried it on my wall with the website preview. Could you share')
+
+  return (
+    <div className="wp" role="dialog" aria-modal="true" aria-label={`See ${p.name} on your wall`}>
+      <div className="wp-box">
+        <header className="wp-head">
+          <div><small className="cat">Wall preview</small><h2>{p.name} on your wall</h2></div>
+          <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
+        </header>
+        <div className="wp-stage" ref={stage} onWheel={wheel}>
+          <img className="wp-bg" src={bg} alt="Your wall" draggable="false" />
+          <div
+            className="wp-piece"
+            style={{ left: `${pos.x}%`, top: `${pos.y}%`, width: `${size}%` }}
+            onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+          >
+            <img src={p.img} alt={p.name} draggable="false" className={p.kind} />
+            <i className="h h1" /><i className="h h2" /><i className="h h3" /><i className="h h4" />
+          </div>
+          <span className="wp-hint">Drag to move</span>
+        </div>
+        <div className="wp-ctrl">
+          <div className="wp-rooms">
+            {ROOMS.map((r) => (
+              <button key={r.id} className={bg === r.src ? 'on' : ''} onClick={() => { setBg(r.src); setPos({ x: 50, y: 34 }) }}>{r.name}</button>
+            ))}
+            <label className={`up ${own && bg === own ? 'on' : ''}`}>
+              <input type="file" accept="image/*" capture="environment" onChange={onFile} />
+              📷 Your wall
+            </label>
+          </div>
+          <label className="wp-size">Size
+            <input type="range" min="6" max="70" step="0.5" value={size} onChange={(e) => setSize(+e.target.value)} />
+          </label>
+          <div className="wp-acts">
+            <button className="btn l" onClick={download}>Download image</button>
+            <a className="btn wa" href={waLink(msg)} target="_blank" rel="noopener"><WaIcon /> Enquire on WhatsApp</a>
+          </div>
+          <p className="wp-note">Your photo stays on your device. Nothing is uploaded.</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 export default function Shop() {
   const [filter, setFilter] = useState('all')
+  const [open, setOpen] = useState(null) // product in quick view
+  const [wall, setWall] = useState(null) // product in wall preview
 
-  // Chrome (menu, WhatsApp button) + read ?c=mirror from the URL
   useEffect(() => {
-    const c = new URLSearchParams(location.search).get('c')
+    const q = new URLSearchParams(location.search)
+    const c = q.get('c'), p = bySlug[q.get('p')]
     if (c && catOf[c]) setFilter(c)
+    if (p) { if (q.get('wall') && canPreview(p)) setWall(p); else setOpen(p) }
     return initChrome()
   }, [])
 
-  const pick = (f) => {
-    setFilter(f)
-    const url = f === 'all' ? '/shop' : `/shop?c=${f}`
-    history.replaceState(null, '', url)
-  }
   const shown = filter === 'all' ? products : products.filter((p) => p.category === filter)
+
+  const pick = (f) => { setFilter(f); setQuery({ c: f === 'all' ? null : f }) }
+  const show = (p) => { setOpen(p); setQuery({ p: p.slug, wall: null }) }
+  const close = useCallback(() => { setOpen(null); setQuery({ p: null, wall: null }) }, [])
+  const step = useCallback((d) => {
+    setOpen((cur) => {
+      const list = shown.length ? shown : products
+      const i = list.findIndex((x) => x.slug === cur?.slug)
+      const n = list[(i + d + list.length) % list.length]
+      setQuery({ p: n.slug })
+      return n
+    })
+  }, [shown])
+  const openWall = (p) => { setOpen(null); setWall(p); setQuery({ p: p.slug, wall: '1' }) }
+  const closeWall = useCallback(() => { setWall(null); setQuery({ p: null, wall: null }) }, [])
 
   return (
     <>
@@ -46,11 +244,12 @@ export default function Shop() {
         <section className="shop-head">
           <span className="eyebrow">Shop</span>
           <h1>All pieces, <span className="serif">made to order.</span></h1>
-          <p>Every piece is handmade by Radhika when you order it, so sizes and colours can be adjusted. Prices are shared on enquiry, and delivery is across India.</p>
+          <p>Every piece is handmade by Radhika when you order it, so sizes and colours can be adjusted. Tap a piece to see it up close, or try it on your own wall.</p>
           <ul className="shop-facts">
             <li><b>{products.length}</b> pieces</li>
             <li><b>100%</b> handmade</li>
             <li><b>Pan-India</b> delivery</li>
+            <li className="new"><b>New</b> Wall preview</li>
           </ul>
         </section>
         <div className="wave" aria-hidden="true" style={{ background: 'var(--band)' }}>
@@ -71,24 +270,22 @@ export default function Shop() {
 
           <div className="grid shop-grid">
             {shown.map((p) => (
-              <article className="pc sp" key={p.slug} id={p.slug}>
+              <a className="pc sp" key={p.slug} id={p.slug} href={`/shop?p=${p.slug}`}
+                 onClick={(e) => { e.preventDefault(); show(p) }}>
                 <div className={`im ${p.kind}`} style={{ '--t': catOf[p.category].tint }}>
                   {p.badge && <span className="badge">{p.badge}</span>}
-                  <img src={p.img} alt={`${p.name}, ${p.detail} by Radhika`} loading="lazy" />
+                  {canPreview(p) && <span className="wall-tag">Wall preview</span>}
+                  <img src={p.img} alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} loading="lazy" />
                 </div>
                 <div className="ct">
                   <div>
                     <small className="cat">{catOf[p.category].name}</small>
                     <h2>{p.name}</h2>
                     <small>{p.detail}</small>
-                    <p>{p.desc}</p>
                   </div>
                 </div>
-                <div className="pc-f">
-                  <span>Price on enquiry · Made to order</span>
-                  <a className="btn p sm" href={enquireHref(p)}>Enquire <i><Arrow /></i></a>
-                </div>
-              </article>
+                <div className="pc-f"><span>Price on enquiry · Made to order</span><i className="go"><Arrow /></i></div>
+              </a>
             ))}
             <a className="pc cta" href="/#enquire">
               <div className="im">
@@ -102,13 +299,15 @@ export default function Shop() {
           </div>
 
           <div className="shop-info">
-            <div><b>How ordering works</b><p>Tap Enquire on a piece, tell Radhika your size, colours and occasion, and she replies with a price and timeline.</p></div>
+            <div><b>How ordering works</b><p>Tap a piece, then Enquire on WhatsApp. Tell Radhika your size, colours and occasion, and she replies with a price and timeline.</p></div>
             <div><b>Delivery</b><p>Packed safely and shipped anywhere in India.</p></div>
             <div><b>Brands and businesses</b><p>Looking for packaging or brand design? <a href="/#studio">See the Design Studio</a>.</p></div>
           </div>
         </section>
       </main>
       <div dangerouslySetInnerHTML={{ __html: bottomHtml }} />
+      {open && <QuickView p={open} onClose={close} onStep={step} onWall={openWall} />}
+      {wall && <WallPreview p={wall} onClose={closeWall} />}
     </>
   )
 }
