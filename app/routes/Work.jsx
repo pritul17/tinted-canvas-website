@@ -39,8 +39,8 @@ function setQuery(params) {
   history.replaceState(null, '', '/work' + (s ? '?' + s : ''))
 }
 
-/* Project viewer: big pictures, short story if she wrote one, one action */
-function Viewer({ w, onClose, onStep }) {
+/* Project viewer: a dark "case study" sheet in the studio's colours */
+function Viewer({ w, idx, total, onClose, onStep }) {
   const [i, setI] = useState(0)
   useEffect(() => setI(0), [w.slug])
   useEffect(() => {
@@ -55,34 +55,42 @@ function Viewer({ w, onClose, onStep }) {
     addEventListener('keydown', k)
     return () => { el.style.overflow = prev; removeEventListener('keydown', k) }
   }, [onClose, onStep])
+  const pad = (n) => String(n).padStart(2, '0')
   return (
-    <div className="qv wv" role="dialog" aria-modal="true" aria-label={w.title} onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="qv-box wv-box" key={w.slug}>
-        <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
-        <div className="wv-im">
-          <img src={w.imgs[i]} alt={`${w.title}, ${w.type.toLowerCase()} by Radhika Vaishnav`} />
-          {w.imgs.length > 1 && (
-            <div className="wv-th">
-              {w.imgs.map((src, n) => (
-                <button key={src} className={n === i ? 'on' : ''} onClick={() => setI(n)} aria-label={`Picture ${n + 1}`}>
-                  <img src={src} alt="" />
-                </button>
-              ))}
-            </div>
-          )}
+    <div className="cs" role="dialog" aria-modal="true" aria-label={w.title} onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="cs-box" key={w.slug}>
+        <div className="cs-top">
+          <span className="eyebrow">{catName[w.cat]}</span>
+          <span className="cs-count">{pad(idx + 1)} / {pad(total)}</span>
+          <button className="cs-x" onClick={onClose} aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
         </div>
-        <div className="qv-tx">
-          <small className="cat">{catName[w.cat]}</small>
-          <h2>{w.title}</h2>
-          {w.type !== catName[w.cat] && <p className="detail">{w.type}</p>}
-          {w.desc && <p>{w.desc}</p>}
-          <div className="qv-acts">
-            <a className="btn wa big" href={waLink(projectMessage(w))} target="_blank" rel="noopener"><WaIcon /> Start a project like this</a>
+        <div className="cs-body">
+          <figure className="cs-im">
+            <img src={w.imgs[i]} alt={`${w.title}, ${w.type.toLowerCase()} by Radhika Vaishnav`} />
+            {w.imgs.length > 1 && (
+              <div className="cs-th">
+                {w.imgs.map((src, n) => (
+                  <button key={src} className={n === i ? 'on' : ''} onClick={() => setI(n)} aria-label={`Picture ${n + 1} of ${w.imgs.length}`}>
+                    <img src={src} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </figure>
+          <div className="cs-tx">
+            <h2>{w.title}</h2>
+            <p className="cs-type serif">{w.type}</p>
+            {w.desc && <p className="cs-desc">{w.desc}</p>}
+            <div className="cs-acts">
+              <a className="btn p" href={waLink(projectMessage(w))} target="_blank" rel="noopener">Start a project like this <i><Arrow /></i></a>
+              <span>Opens WhatsApp with this project mentioned</span>
+            </div>
           </div>
-          <div className="wv-nav">
-            <button onClick={() => onStep(-1)}>← Previous</button>
-            <button onClick={() => onStep(1)}>Next project →</button>
-          </div>
+        </div>
+        <div className="cs-nav">
+          <button onClick={() => onStep(-1)} aria-label="Previous project"><svg width="12" height="12" aria-hidden="true" style={{ transform: 'rotate(-135deg)' }}><use href="#ar" /></svg></button>
+          <span>{w.title}</span>
+          <button onClick={() => onStep(1)} aria-label="Next project"><svg width="12" height="12" aria-hidden="true" style={{ transform: 'rotate(45deg)' }}><use href="#ar" /></svg></button>
         </div>
       </div>
     </div>
@@ -172,7 +180,7 @@ export default function Work() {
         </section>
       </main>
       <div dangerouslySetInnerHTML={{ __html: bottomHtml }} />
-      {open && <Viewer w={open} onClose={close} onStep={step} />}
+      {open && <Viewer w={open} idx={Math.max(0, (shown.some((x) => x.slug === open.slug) ? shown : work).findIndex((x) => x.slug === open.slug))} total={(shown.some((x) => x.slug === open.slug) ? shown : work).length} onClose={close} onStep={step} />}
     </>
   )
 }
