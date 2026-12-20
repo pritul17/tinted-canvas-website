@@ -1,16 +1,17 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { motion } from 'motion/react'
-import Seo from '../components/Seo'
+import { seo } from '../lib/seo'
 import ProductCard from '../components/ProductCard'
 import { products, categories } from '../data/products'
 import { site } from '../data/site'
 
 // PLACEHOLDER layout — the real motion design comes after we agree on the reference video.
+export const meta = () => seo()
+
 export default function Home() {
   const featured = products.filter((p) => p.featured)
   return (
     <>
-      <Seo />
       <section className="hero">
         <motion.h1
           initial={{ opacity: 0, y: 24 }}

@@ -7,8 +7,9 @@ India-only, no online payments: customers order through a pre-filled **Order on 
 
 | Part | What it does |
 |---|---|
-| Vite + React | Builds the site. React components work like reusable Thymeleaf fragments. |
-| vite-react-ssg | At build time, renders every page to its own HTML file: fast on phones, good for Google. |
+| React 19 + React Router 8 (framework mode) | Pages and routing. Components work like reusable Thymeleaf fragments. |
+| Prerendering (`react-router.config.js`) | At build time every page becomes its own HTML file: fast on phones, good for Google. No server at runtime. |
+| Vite 8 | Dev server and bundler. |
 | motion + lenis | Animations and smooth "flowing" scroll. |
 | sharp (`scripts/optimize-images.mjs`) | Turns photos in `/photos` into webp files in 4 sizes. |
 | Netlify Forms | Stores enquiry-form messages. No backend or database. |
@@ -18,17 +19,24 @@ India-only, no online payments: customers order through a pre-filled **Order on 
 ```bash
 npm install
 npm run dev      # local site at http://localhost:5173
-npm run build    # production build into /dist
-npm run preview  # serve /dist locally
+npm run build    # production build into build/client
+npm run preview  # serve the built site locally
 ```
 
 Node 22 (see `.nvmrc`).
 
+## Where things are
+
+- `app/routes.js`: URL → page mapping
+- `app/routes/*.jsx`: the pages
+- `app/root.jsx`: shared layout (header, footer, HTML head)
+- `app/data/`: business details and products
+
 ## Adding products
 
 1. Put the original photos in `/photos`, named like `lotus-diya-platform-1.jpg`.
-2. Add the product in `src/data/products.js` with `images: ['lotus-diya-platform-1', ...]`.
-3. Business details (WhatsApp number, email, domain) live in `src/data/site.js`.
+2. Add the product in `app/data/products.js` with `images: ['lotus-diya-platform-1', ...]`.
+3. Business details (WhatsApp number, email, domain) live in `app/data/site.js`.
 
 ## Deploying (keep credits low)
 

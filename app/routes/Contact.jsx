@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import Seo from '../components/Seo'
+import { seo } from '../lib/seo'
 import { site } from '../data/site'
 import { whatsappLink } from '../lib/whatsapp'
 
 // Netlify Forms: Netlify finds this form in the built HTML and stores submissions
 // (and can email them to her). No server or database needed.
 // "bot-field" is a hidden honeypot: real people never fill it, spam bots do.
+export const meta = () =>
+  seo({ title: 'Contact', description: `Enquiries and custom orders for ${site.name}.`, path: '/contact' })
+
 export default function Contact() {
   const [status, setStatus] = useState('idle')
 
@@ -27,7 +30,6 @@ export default function Contact() {
 
   return (
     <section className="prose">
-      <Seo title="Contact" description={`Enquiries and custom orders for ${site.name}.`} path="/contact" />
       <h1>Contact</h1>
       <p>
         Fastest reply: <a href={whatsappLink("Hi Radhika! I have a question about Tinted Canvas.")} target="_blank" rel="noopener">message on WhatsApp</a>.

@@ -1,10 +1,22 @@
-import { Link, useParams } from 'react-router-dom'
-import Seo from '../components/Seo'
+import { Link, useParams } from 'react-router'
+import { seo } from '../lib/seo'
 import Picture from '../components/Picture'
 import NotFound from './NotFound'
 import { getProduct, getCategory, formatPrice } from '../data/products'
 import { productOrderLink } from '../lib/whatsapp'
 import { site } from '../data/site'
+
+export const meta = ({ params }) => {
+  const product = getProduct(params.slug)
+  if (!product) return [{ title: 'Product not found | Tinted Canvas' }]
+  const first = product.images[0]
+  return seo({
+    title: product.name,
+    description: `${product.name} · ${formatPrice(product.price)}. ${product.description}`,
+    path: `/products/${product.slug}`,
+    image: first ? `/img/${first}-1200.webp` : undefined,
+  })
+}
 
 export default function ProductPage() {
   const { slug } = useParams()
@@ -17,12 +29,6 @@ export default function ProductPage() {
 
   return (
     <article className="product-page">
-      <Seo
-        title={product.name}
-        description={`${product.name} · ${formatPrice(product.price)}. ${product.description}`}
-        path={path}
-        image={first ? `/img/${first}-1200.webp` : undefined}
-      />
       <div className="gallery">
         <Picture name={first} alt={product.name} priority sizes="(min-width: 900px) 55vw, 100vw" />
         {rest.map((img, i) => (

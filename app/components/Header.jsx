@@ -1,4 +1,4 @@
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink, Link } from 'react-router'
 import { useState } from 'react'
 import { site } from '../data/site'
 

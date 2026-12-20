@@ -3,7 +3,7 @@
 //   photos/diya-lotus-red.jpg  ->  public/img/diya-lotus-red-400.webp
 //                                  public/img/diya-lotus-red-800.webp  ... etc.
 //
-// It also writes src/data/images.json (sizes + a tiny blurred preview of each photo),
+// It also writes app/data/images.json (sizes + a tiny blurred preview of each photo),
 // which the <Picture> component uses. Runs automatically before every build.
 // Photos are only re-processed when the original changes, so builds stay quick.
 
@@ -13,7 +13,7 @@ import sharp from 'sharp'
 
 const SRC = 'photos'
 const OUT = 'public/img'
-const MANIFEST = 'src/data/images.json'
+const MANIFEST = 'app/data/images.json'
 const WIDTHS = [400, 800, 1200, 1600] // phone, tablet, laptop, large screen
 const QUALITY = 72 // good-looking webp at a small file size
 
