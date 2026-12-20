@@ -10,5 +10,5 @@ export const site = {
   instagram: 'https://www.instagram.com/the_tinted_canvas/',
   behance: 'https://www.behance.net/chaudhary261296',
   youtube: 'https://www.youtube.com/@kalabyradhika',
-  url: '', // TODO: final domain, e.g. 'https://tintedcanvas.in' (used for SEO tags)
+  url: 'https://tinted-canvas-website.netlify.app', // TODO: change to the final domain when it is bought
 }

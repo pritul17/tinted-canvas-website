@@ -15,6 +15,11 @@ export function seo({ title, description = site.tagline, path = '/', image } = {
   ]
   // Canonical URL tags only once the real domain is set in site.js
   if (site.url) tags.push({ tagName: 'link', rel: 'canonical', href: url }, { property: 'og:url', content: url })
-  if (image && site.url) tags.push({ property: 'og:image', content: site.url + image })
+  if (image && site.url) tags.push(
+    { property: 'og:image', content: site.url + image },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  )
   return tags
 }

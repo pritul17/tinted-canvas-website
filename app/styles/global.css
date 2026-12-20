@@ -557,3 +557,19 @@ form.f{background:var(--card);border:1px solid var(--border);border-radius:var(-
   .step,.step+.step{padding:24px 22px}
   .ins{grid-template-columns:repeat(2,1fr)}.ins-cta{grid-column:span 2;padding:24px}
 }
+
+/* ---------- audit fixes ---------- */
+.studio{overflow:clip}                                   /* keeps the left column pinned */
+.htx .h1{font-size:clamp(44px,5.4vw,92px);text-transform:uppercase;margin:22px 0 24px}
+.room:not(.lt) .htx .eyebrow{color:#F7B7CC}              /* readable on dark rooms */
+.stm{padding-bottom:clamp(50px,6vw,90px)}
+.ft-top li a{display:inline-block;padding:6px 0}
+.ft-b a{color:inherit;border-bottom:1px solid rgba(255,255,255,.25)}
+.ft-b a:hover{color:#F3A6C1}
+.nf .eyebrow{justify-self:center}
+@media (max-width:900px){
+  .htx .h1{font-size:clamp(38px,10.6vw,64px);margin:14px 0 12px}
+  .stage{translate:var(--mtx,-50%) var(--mty,0)}
+  .ins{grid-template-columns:repeat(3,1fr)}.ins-cta{grid-column:span 3}
+}
+@media (max-width:560px){.ins{grid-template-columns:repeat(3,1fr)}.ins-cta{grid-column:span 3;padding:22px}}

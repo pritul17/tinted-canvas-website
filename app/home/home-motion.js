@@ -71,6 +71,10 @@ form.addEventListener('submit',async e=>{
   finally{btn.disabled=false;}
 });
 
+/* ---- artist video: load and play only when close to view ---- */
+const vid=$('#artist video');
+if(vid){obs.push(new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!vid.src)vid.src=vid.dataset.src;if(!reduce)vid.play().catch(()=>{});}else vid.pause();},{rootMargin:'300px 0px'}));obs.at(-1).observe(vid);}
+
 /* ---- reveals + counters ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll(':scope>.clip').forEach(c=>c.classList.add('in'));io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(cnt);if(e.target.dataset.count)cnt(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 obs.push(io);$$('.rv').forEach(el=>io.observe(el));$$('.clip').forEach(el=>io.observe(el.parentElement));

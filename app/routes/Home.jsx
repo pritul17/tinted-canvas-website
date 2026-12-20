@@ -5,6 +5,7 @@ import { initHome } from '../home/home-motion'
 
 export const meta = () =>
   seo({
+    image: '/og.jpg',
     description:
       'Handmade Lippan mirror art, spiritual kundan art, rangoli and paintings, plus packaging and brand design. Made by Radhika Chaudhary in Mumbai. Delivered across India.',
   })
