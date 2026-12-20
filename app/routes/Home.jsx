@@ -1,7 +1,10 @@
 import { useEffect } from 'react'
 import { seo } from '../lib/seo'
 import homeHtml from '../home/home.html?raw'
+import topHtml from '../partials/top.html?raw'
+import bottomHtml from '../partials/bottom.html?raw'
 import { initHome } from '../home/home-motion'
+import { initChrome } from '../partials/chrome'
 
 export const meta = () =>
   seo({
@@ -19,6 +22,10 @@ export const links = () => [
 // It is rendered into static HTML at build time, so Google and Netlify Forms can read it.
 // All motion is started in the browser by initHome().
 export default function Home() {
-  useEffect(() => initHome(), [])
-  return <div className="tc" dangerouslySetInnerHTML={{ __html: homeHtml }} />
+  useEffect(() => {
+    const a = initChrome()
+    const b = initHome()
+    return () => { b(); a() }
+  }, [])
+  return <div className="tc" dangerouslySetInnerHTML={{ __html: topHtml + homeHtml + bottomHtml }} />
 }
