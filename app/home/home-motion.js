@@ -102,12 +102,15 @@ if(!reduce){
     const tr=$('#track');
     const dist=()=>tr.scrollWidth-innerWidth;
     gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#colin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>$('#colbar').style.transform=`scaleX(${s.progress})`}});
-    gsap.utils.toArray('.cc img').forEach(im=>gsap.fromTo(im,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:'#colin',start:'top top',end:()=>'+='+dist(),scrub:true}}));
+    gsap.utils.toArray('.cc .ob').forEach(im=>gsap.fromTo(im,{xPercent:-10},{xPercent:10,ease:'none',scrollTrigger:{trigger:'#colin',start:'top top',end:()=>'+='+dist(),scrub:true}}));
   }
   // parallax images
   gsap.utils.toArray('[data-par]').forEach(im=>gsap.fromTo(im,{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
   // works stagger lift
-  gsap.utils.toArray('.pc .im img').forEach(el=>gsap.fromTo(el,{yPercent:-6,scale:1.14},{yPercent:6,scale:1.14,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  // floating artworks drift at different speeds
+  gsap.utils.toArray('[data-speed]').forEach(el=>gsap.fromTo(el,{y:()=>-el.dataset.speed*6},{y:()=>el.dataset.speed*6,ease:'none',scrollTrigger:{trigger:el.closest('section'),start:'top bottom',end:'bottom top',scrub:true}}));
+  // works cards rise in a staggered wave
+  ScrollTrigger.batch('.pc .im',{start:'top 92%',onEnter:b=>gsap.fromTo(b,{y:70,rotate:2},{y:0,rotate:0,duration:1.2,stagger:.08,ease:'power3.out'}),once:true});
   // marquee skew with velocity
   const mq=$('#mq');let sk=gsap.quickTo(mq,'skewX',{duration:.5,ease:'power3'});
   ScrollTrigger.create({onUpdate:s=>sk(gsap.utils.clamp(-8,8,s.getVelocity()/-300))});
