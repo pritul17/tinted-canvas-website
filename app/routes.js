@@ -4,5 +4,6 @@ import { index, route } from '@react-router/dev/routes'
 // Inner pages (Shop, Product, Studio, Story, Contact) come next, in the same design.
 export default [
   index('routes/Home.jsx'),
+  route('shop', 'routes/Shop.jsx'),
   route('*', 'routes/NotFound.jsx'),
 ]

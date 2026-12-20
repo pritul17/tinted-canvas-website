@@ -30,6 +30,8 @@ Node 22 (see `.nvmrc`).
 
 - `app/routes.js`: URL → page mapping
 - `app/routes/Home.jsx`: the home page (loads the markup and starts the motion)
+- `app/routes/Shop.jsx` + `app/data/products.js`: the Shop page. **To add a piece, add one entry to products.js.**
+- `app/partials/`: header, mobile menu and footer shared by every page
 - `app/home/home.html`: home page markup. Edit text and images here, it is plain HTML.
 - `app/home/home-motion.js`: hero rooms, scroll animations, cursor, enquiry form submit
 - `app/styles/global.css`: design system (colours, fonts, buttons) and page styles
