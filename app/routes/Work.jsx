@@ -126,7 +126,7 @@ export default function Work() {
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: topHtml }} />
-      <main className="shop work">
+      <main id="main" tabIndex={-1} className="shop work">
         <section className="shop-head">
           <span className="eyebrow">Design Studio</span>
           <h1>Brands that get <span className="serif">picked up.</span></h1>

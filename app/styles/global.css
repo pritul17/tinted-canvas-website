@@ -981,3 +981,27 @@ form.f .btn.wa.big{justify-self:stretch;justify-content:center;grid-column:1/-1}
 .xp-g ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .xp-g li{font-size:13px;color:var(--text2);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px}
 @media (max-width:560px){.xp-g{grid-template-columns:1fr;gap:8px}.xp-g small{padding-top:0}}
+
+/* ---------- v13: website standards ---------- */
+/* same-background neighbours (story -> enquire) share one gap instead of two */
+.art-s{padding-bottom:clamp(8px,2vw,24px)!important}
+.art-s+.enq{padding-top:var(--sec)!important}
+/* skip link for keyboard users */
+.skip{position:fixed;left:12px;top:-60px;z-index:400;background:var(--accent);color:#fff;font:600 14px Inter,sans-serif;padding:10px 16px;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px}
+#main{outline:0}
+/* visible keyboard focus everywhere */
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn:focus-visible,.chips button:focus-visible{outline-offset:4px;border-radius:999px}
+/* current page in the menu */
+.nav a[aria-current="page"]{color:#F3A6C1}
+.nav a[aria-current="page"]::after{transform:scaleX(1)}
+/* comfortable tap targets */
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.st-r-head a,.ft-b a,.shop-info a{display:inline-flex;align-items:center;min-height:44px}
+/* back to top */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--accent)}
+body.mopen .totop{opacity:0;visibility:hidden}
+@media (max-width:760px){.totop{width:44px;height:44px;bottom:calc(16px + env(safe-area-inset-bottom))}}

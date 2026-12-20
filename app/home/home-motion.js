@@ -113,7 +113,7 @@ obs.push(gio);gio.observe($('#giant'));
 /* ---- GSAP enhancements (optional) ---- */
 if(!reduce){
 
-  {lenis=new Lenis({lerp:.09});const l=lenis;l.on('scroll',ScrollTrigger.update);gsap.ticker.add(tick=t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  {lenis=new Lenis({lerp:.09});window.__lenis=lenis;const l=lenis;l.on('scroll',ScrollTrigger.update);gsap.ticker.add(tick=t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
     $$('a[href^="#"],a[href^="/#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href').replace(/^\//,'');const t=h.length>1?$(h):null;if(t){e.preventDefault();l.scrollTo(t,{offset:h==='#top'?0:-76,duration:1.4});document.body.classList.remove('mopen');}}));}
   // hero zoom-out as you scroll away
   gsap.to('#top .room',{scale:1.12,yPercent:8,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
@@ -145,6 +145,6 @@ if(!reduce){
 return () => {
   alive=false; ac.abort(); clearTimeout(timerRef()); clearTimeout(outT); timers.forEach(clearInterval);
   obs.forEach(o=>o.disconnect()); ScrollTrigger.getAll().forEach(t=>t.kill());
-  if(tick) gsap.ticker.remove(tick); if(lenis) lenis.destroy();
+  if(tick) gsap.ticker.remove(tick); if(lenis){lenis.destroy();window.__lenis=null;}
 }
 }
