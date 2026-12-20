@@ -58,8 +58,6 @@ addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('solid',y>in
 function filt(f){$$('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));$$('.pc').forEach(p=>p.classList.toggle('hid',f!=='all'&&p.dataset.f!==f&&p.dataset.f!=='cta'));ScrollTrigger.refresh();}
 $$('#chips button').forEach(b=>b.addEventListener('click',()=>filt(b.dataset.f)));
 $$('.cc[data-f]').forEach(c=>c.addEventListener('click',()=>filt(c.dataset.f)));
-const typeMap={spiritual:'Spiritual art',rangoli:'Rangoli',mirror:'Mirror art',painting:'Painting'};
-document.addEventListener('click',e=>{const p=e.target.closest('.pc');if(!p||!p.dataset.piece)return;const r=document.querySelector(`.ops input[value="${typeMap[p.dataset.f]}"]`);if(r)r.checked=true;$('#msg').value=`I'd like to know more about "${p.dataset.piece}".`;},{signal});
 
 /* ---- statement words ---- */
 const st=$('#stmText');
@@ -68,23 +66,31 @@ const words=$$('#stmText .w');
 function fillWords(){const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));}
 addEventListener('scroll',fillWords,{passive:true,signal});fillWords();
 
-/* ---- enquiry form (Netlify Forms) ---- */
+/* ---- enquiry form: save a copy (Netlify Forms), then open WhatsApp with the details ---- */
+const WA_NUMBER='918320788095';
 const form=$('form.f');
-form.addEventListener('submit',async e=>{
-  e.preventDefault();const note=form.querySelector('.note'),btn=form.querySelector('button[type=submit]');btn.disabled=true;
-  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
-    if(!r.ok)throw new Error(r.status);form.reset();note.textContent='Thank you! Radhika will reply within a day.';}
-  catch{note.textContent='Sorry, that did not go through. Please message @the_tinted_canvas on Instagram.';}
-  finally{btn.disabled=false;}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const fd=new FormData(form), v=k=>(fd.get(k)||'').toString().trim();
+  fetch('/',{method:'POST',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}).catch(()=>{});
+  const rows=[
+    `*Name:* ${v('name')}`,
+    `*Interested in:* ${v('type')}`,
+    v('piece') && `*Piece:* ${v('piece')}`,
+    v('city') && `*City:* ${v('city')}`,
+    v('message') && `*Details:* ${v('message')}`,
+  ].filter(Boolean);
+  const text=['Hi Radhika! 👋','*New enquiry from the Tinted Canvas website*','',...rows,'','Please share the price and timeline. Thank you!'].join('\n');
+  const url=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  const note=form.querySelector('.note');
+  const w=window.open(url,'_blank');
+  if(w) w.opener=null; else location.href=url;
+  note.textContent='WhatsApp opened with your message. Just tap send.';
 });
-
-/* ---- artist video: load and play only when close to view ---- */
-const vid=$('#artist video');
-if(vid){obs.push(new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!vid.src)vid.src=vid.dataset.src;if(!reduce)vid.play().catch(()=>{});}else vid.pause();},{rootMargin:'300px 0px'}));obs.at(-1).observe(vid);}
 
 /* ---- enquiry prefilled from the shop page ---- */
 const qp=new URLSearchParams(location.search);
-if(qp.get('piece')){$('#msg').value=`I'd like to know more about "${qp.get('piece')}".`;const r=qp.get('type')&&document.querySelector(`.ops input[value="${qp.get('type')}"]`);if(r)r.checked=true;}
+if(qp.get('piece')){$('#pc').value=qp.get('piece');const r=qp.get('type')&&document.querySelector(`.ops input[value="${qp.get('type')}"]`);if(r)r.checked=true;}
 
 /* ---- reveals + counters ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll(':scope>.clip').forEach(c=>c.classList.add('in'));io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(cnt);if(e.target.dataset.count)cnt(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
