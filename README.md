@@ -1,7 +1,8 @@
 # Tinted Canvas website
 
 Static website for **Tinted Canvas**, handmade art by Radhika. Built by NyxTree.
-India-only, no online payments: customers order through a pre-filled **Order on WhatsApp** button.
+A static showcase: handmade art (Lippan mirror art, spiritual kundan art, rangoli, paintings) and brand/packaging design.
+India-only, no online payments and no cart: prices are on enquiry through the contact form.
 
 ## Stack (in plain words)
 
@@ -10,7 +11,7 @@ India-only, no online payments: customers order through a pre-filled **Order on 
 | React 19 + React Router 8 (framework mode) | Pages and routing. Components work like reusable Thymeleaf fragments. |
 | Prerendering (`react-router.config.js`) | At build time every page becomes its own HTML file: fast on phones, good for Google. No server at runtime. |
 | Vite 8 | Dev server and bundler. |
-| motion + lenis | Animations and smooth "flowing" scroll. |
+| GSAP + ScrollTrigger + lenis | Scroll animations, pinned sections and smooth scroll. |
 | sharp (`scripts/optimize-images.mjs`) | Turns photos in `/photos` into webp files in 4 sizes. |
 | Netlify Forms | Stores enquiry-form messages. No backend or database. |
 
@@ -28,15 +29,27 @@ Node 22 (see `.nvmrc`).
 ## Where things are
 
 - `app/routes.js`: URL → page mapping
-- `app/routes/*.jsx`: the pages
-- `app/root.jsx`: shared layout (header, footer, HTML head)
-- `app/data/`: business details and products
+- `app/routes/Home.jsx`: the home page (loads the markup and starts the motion)
+- `app/home/home.html`: home page markup. Edit text and images here, it is plain HTML.
+- `app/home/home-motion.js`: hero rooms, scroll animations, cursor, enquiry form submit
+- `app/styles/global.css`: design system (colours, fonts, buttons) and page styles
+- `app/root.jsx`: HTML shell and fonts
+- `app/data/site.js`: business details (email, domain still TODO)
+- `public/media/`: images used by the page
+  - `scn/`: the three hero scenes (living room, pooja room, design office), each with a `-m` phone version
+  - `hc/`: cut-out artworks placed into the scenes
+  - `hp/`: product photos, `be/`: design projects from Behance
 
-## Adding products
+## Hero scenes
 
-1. Put the original photos in `/photos`, named like `lotus-diya-platform-1.jpg`.
-2. Add the product in `app/data/products.js` with `images: ['lotus-diya-platform-1', ...]`.
-3. Business details (WhatsApp number, email, domain) live in `app/data/site.js`.
+The room photos were generated with AI (empty rooms only). Radhika's real artworks are placed
+on top by code, so her work is never redrawn. Each artwork's position is set inline in
+`home.html` with `--x`, `--y` (centre, % of the scene) and `--w` (width, % of the scene).
+
+## Adding photos (next step)
+
+`scripts/optimize-images.mjs` turns originals in `/photos` into webp files in 4 sizes
+(used by `app/components/Picture.jsx`). It will be used for the Shop and Product pages.
 
 ## Deploying (keep credits low)
 

@@ -1,12 +1,11 @@
-import { Link } from 'react-router'
-
 export const meta = () => [{ title: 'Page not found | Tinted Canvas' }, { name: 'robots', content: 'noindex' }]
 
 export default function NotFound() {
   return (
-    <section className="prose">
+    <section className="nf">
+      <span className="eyebrow">Error 404</span>
       <h1>Page not found</h1>
-      <p><Link to="/products">Browse the collection</Link> or <Link to="/">go home</Link>.</p>
+      <a className="btn k" href="/" style={{ justifySelf: 'center' }}>Back to the studio</a>
     </section>
   )
 }

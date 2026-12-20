@@ -1,8 +1,14 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse } from 'react-router'
-import Header from './components/Header'
-import Footer from './components/Footer'
-import SmoothScroll from './components/SmoothScroll'
 import './styles/global.css'
+
+export const links = () => [
+  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+  { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
+  {
+    rel: 'stylesheet',
+    href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap',
+  },
+]
 
 // The HTML shell shared by every page (like a master layout template).
 export function Layout({ children }) {
@@ -10,8 +16,8 @@ export function Layout({ children }) {
     <html lang="en-IN">
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#fffaf5" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#0c0c11" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <Meta />
         <Links />
@@ -26,25 +32,15 @@ export function Layout({ children }) {
 }
 
 export default function App() {
-  return (
-    <>
-      <SmoothScroll />
-      <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
-      <main id="main">
-        <Outlet />
-      </main>
-      <Footer />
-    </>
-  )
+  return <Outlet />
 }
 
 export function ErrorBoundary({ error }) {
   const notFound = isRouteErrorResponse(error) && error.status === 404
   return (
-    <main id="main" className="prose" style={{ padding: '2rem' }}>
+    <section className="nf">
       <h1>{notFound ? 'Page not found' : 'Something went wrong'}</h1>
-      <p><a href="/">Go to the home page</a></p>
-    </main>
+      <a className="btn k" href="/" style={{ justifySelf: 'center' }}>Back to the studio</a>
+    </section>
   )
 }

@@ -1,0 +1,124 @@
+// Motion and interactions for the home page.
+// initHome() runs once the page is in the browser and returns a cleanup function
+// (React calls it when the page unmounts, a bit like a @PreDestroy hook).
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export function initHome() {
+const ac=new AbortController(), signal=ac.signal;
+const obs=[], timers=[];
+let alive=true, lenis=null, tick=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const small=matchMedia('(max-width:900px)').matches;
+const fine=matchMedia('(hover:hover)').matches;
+
+/* ---- hero rooms ---- */
+const hero=$('#top'),rooms=$$('.room'),tabs=$$('#rooms button'),hdr=$('#hdr');
+const DUR=8000;let hi=0,timer=null,heroIn=true;const timerRef=()=>timer;
+function show(i){
+  hi=(i+rooms.length)%rooms.length;
+  rooms.forEach((r,j)=>{ if(j===hi){ r.classList.remove('on'); void r.offsetWidth; r.classList.add('on'); } else r.classList.remove('on'); });
+  tabs.forEach((t,j)=>{t.classList.toggle('on',j===hi); const e=t.querySelector('em'); e.style.animation='none'; void e.offsetWidth; e.style.animation='';});
+  hero.classList.toggle('lt',rooms[hi].classList.contains('lt'));
+  hdr.classList.toggle('dk',rooms[hi].dataset.hdr==='dk' && scrollY<innerHeight*.8);
+  $('#hcount').textContent=String(hi+1).padStart(2,'0')+' — 0'+rooms.length;
+  clearTimeout(timer); if(heroIn&&alive) timer=setTimeout(()=>show(hi+1),DUR);
+}
+hero.style.setProperty('--dur',DUR+'ms');
+tabs.forEach((t,j)=>t.addEventListener('click',()=>show(j)));
+obs.push(new IntersectionObserver(([e])=>{if(e.isIntersecting===heroIn)return;heroIn=e.isIntersecting;hero.classList.toggle('paused',!heroIn);clearTimeout(timer);if(heroIn)timer=setTimeout(()=>show(hi+1),DUR/2);},{threshold:.2}));obs.at(-1).observe(hero);
+show(0);
+if(fine&&!reduce){hero.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);hero.style.setProperty('--mx',(-x*26)+'px');hero.style.setProperty('--my',(-y*16)+'px');});}
+let sx=0;
+// swipe on mobile
+hero.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+hero.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(hi+(d<0?1:-1));},{passive:true});
+
+/* ---- office screen slideshow ---- */
+const sc=$$('#screen .ui-canvas img');let si=0;timers.push(setInterval(()=>{sc[si].classList.remove('on');si=(si+1)%sc.length;sc[si].classList.add('on');},2600));
+
+/* ---- header ---- */
+let ly=0;
+addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('solid',y>innerHeight*.85);hdr.classList.toggle('hide',y>ly&&y>innerHeight*1.2&&!document.body.classList.contains('mopen'));hdr.classList.toggle('dk',y<innerHeight*.8&&rooms[hi].dataset.hdr==='dk');ly=y;},{passive:true,signal});
+$('#burger').addEventListener('click',()=>document.body.classList.toggle('mopen'));
+$$('#mmenu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('mopen')));
+
+/* ---- works ---- */
+function filt(f){$$('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));$$('.pc').forEach(p=>p.classList.toggle('hid',f!=='all'&&p.dataset.f!==f&&p.dataset.f!=='cta'));ScrollTrigger.refresh();}
+$$('#chips button').forEach(b=>b.addEventListener('click',()=>filt(b.dataset.f)));
+$$('.cc[data-f]').forEach(c=>c.addEventListener('click',()=>filt(c.dataset.f)));
+const typeMap={spiritual:'Spiritual art',rangoli:'Rangoli',mirror:'Mirror art',painting:'Painting'};
+document.addEventListener('click',e=>{const p=e.target.closest('.pc');if(!p||!p.dataset.piece)return;const r=document.querySelector(`.ops input[value="${typeMap[p.dataset.f]}"]`);if(r)r.checked=true;$('#msg').value=`I'd like to know more about "${p.dataset.piece}".`;},{signal});
+
+/* ---- statement words ---- */
+const st=$('#stmText');
+[...st.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.appendChild(document.createTextNode(w));return;}const s=document.createElement('span');s.className='w';s.textContent=w;f.appendChild(s);});n.replaceWith(f);}else if(n.classList&&n.classList.contains('serif')){n.classList.add('w');}else if(n.classList){n.classList.add('w');}});
+const words=$$('#stmText .w');
+function fillWords(){const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));}
+addEventListener('scroll',fillWords,{passive:true,signal});fillWords();
+
+/* ---- enquiry form (Netlify Forms) ---- */
+const form=$('form.f');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const note=form.querySelector('.note'),btn=form.querySelector('button[type=submit]');btn.disabled=true;
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    if(!r.ok)throw new Error(r.status);form.reset();note.textContent='Thank you! Radhika will reply within a day.';}
+  catch{note.textContent='Sorry, that did not go through. Please message @the_tinted_canvas on Instagram.';}
+  finally{btn.disabled=false;}
+});
+
+/* ---- reveals + counters ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll(':scope>.clip').forEach(c=>c.classList.add('in'));io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(cnt);if(e.target.dataset.count)cnt(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+obs.push(io);$$('.rv').forEach(el=>io.observe(el));$$('.clip').forEach(el=>io.observe(el.parentElement));
+function cnt(el){if(el._c)return;el._c=1;const to=+el.dataset.count,suf=el.dataset.suf||'';const t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+
+/* ---- cursor + hover follow ---- */
+if(fine){
+  const c=$('#cur'),fl=$('#follow'),fi=$('#followImg');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,fx=x,fy=y;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;},{signal});
+  (function loop(){if(!alive)return;cx+=(x-cx)*.22;cy+=(y-cy)*.22;fx+=(x-fx)*.12;fy+=(y-fy)*.12;c.style.left=cx+'px';c.style.top=cy+'px';fl.style.left=fx+'px';fl.style.top=fy+'px';requestAnimationFrame(loop);})();
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cur]');c.classList.toggle('big',!!t);if(t)c.querySelector('span').textContent=t.dataset.cur;},{signal});
+  $$('#svc a').forEach(a=>{a.addEventListener('mouseenter',()=>{fi.src=a.dataset.img;fl.classList.add('on');});a.addEventListener('mouseleave',()=>fl.classList.remove('on'));});
+}
+
+/* ---- footer giant chars wave ---- */
+const gio=new IntersectionObserver(([e])=>{if(e.isIntersecting){$$('#giant span').forEach((s,i)=>{s.animate([{transform:'translateY(110%)',opacity:0},{transform:'none',opacity:1}],{duration:1100,delay:i*55,easing:'cubic-bezier(.2,.7,.1,1)',fill:'both'});});gio.disconnect();}},{threshold:.3});
+obs.push(gio);gio.observe($('#giant'));
+
+/* ---- GSAP enhancements (optional) ---- */
+if(!reduce){
+
+  {lenis=new Lenis({lerp:.09});const l=lenis;l.on('scroll',ScrollTrigger.update);gsap.ticker.add(tick=t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t,{offset:a.getAttribute('href')==='#top'?0:-10,duration:1.4});}}));}
+  // hero zoom-out as you scroll away
+  gsap.to('#top .room',{scale:1.12,yPercent:8,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#top .htx',{yPercent:-30,opacity:0,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'70% top',scrub:true}});
+  // horizontal collections
+  if(!small){
+    const tr=$('#track');
+    const dist=()=>tr.scrollWidth-innerWidth;
+    gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#colin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>$('#colbar').style.transform=`scaleX(${s.progress})`}});
+    gsap.utils.toArray('.cc img').forEach(im=>gsap.fromTo(im,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:'#colin',start:'top top',end:()=>'+='+dist(),scrub:true}}));
+  }
+  // parallax images
+  gsap.utils.toArray('[data-par]').forEach(im=>gsap.fromTo(im,{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  // works stagger lift
+  gsap.utils.toArray('.pc .im img').forEach(el=>gsap.fromTo(el,{yPercent:-6,scale:1.14},{yPercent:6,scale:1.14,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  // marquee skew with velocity
+  const mq=$('#mq');let sk=gsap.quickTo(mq,'skewX',{duration:.5,ease:'power3'});
+  ScrollTrigger.create({onUpdate:s=>sk(gsap.utils.clamp(-8,8,s.getVelocity()/-300))});
+  // step numbers rise
+  gsap.from('.step b',{yPercent:60,opacity:0,stagger:.12,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'.steps',start:'top 80%'}});
+  ScrollTrigger.refresh();
+}
+
+return () => {
+  alive=false; ac.abort(); clearTimeout(timerRef()); timers.forEach(clearInterval);
+  obs.forEach(o=>o.disconnect()); ScrollTrigger.getAll().forEach(t=>t.kill());
+  if(tick) gsap.ticker.remove(tick); if(lenis) lenis.destroy();
+}
+}

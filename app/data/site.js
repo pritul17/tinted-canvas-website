@@ -2,14 +2,13 @@
 
 export const site = {
   name: 'Tinted Canvas',
-  tagline: 'Finding the flow between colour and canvas.',
+  tagline: 'Art for spaces that deserve a story.',
   artist: 'Radhika',
-  // Use international format WITHOUT "+" or spaces, e.g. 919876543210
-  whatsapp: 'TODO_WHATSAPP_NUMBER',
   email: 'TODO_EMAIL',
-  city: 'TODO_CITY',
+  city: 'Mumbai',
   shipsTo: 'Ships across India',
   instagram: 'https://www.instagram.com/the_tinted_canvas/',
+  behance: 'https://www.behance.net/chaudhary261296',
   youtube: 'https://www.youtube.com/@kalabyradhika',
-  url: 'https://TODO_DOMAIN', // final domain, used for SEO tags
+  url: '', // TODO: final domain, e.g. 'https://tintedcanvas.in' (used for SEO tags)
 }
