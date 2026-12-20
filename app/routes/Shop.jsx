@@ -336,7 +336,7 @@ export default function Shop() {
                     <small>{p.detail}</small>
                   </div>
                 </div>
-                <div className="pc-f"><span>Price on enquiry · Made to order</span><i className="go"><Arrow /></i></div>
+                <div className="pc-f"><span>Price on enquiry<em> · Made to order</em></span><i className="go"><Arrow /></i></div>
               </a>
             ))}
             <a className="pc cta" href="/#enquire">
