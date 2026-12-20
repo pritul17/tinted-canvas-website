@@ -95,7 +95,7 @@ if(qp.get('piece')){$('#pc').value=qp.get('piece');const r=qp.get('type')&&docum
 /* ---- reveals + counters ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll(':scope>.clip').forEach(c=>c.classList.add('in'));io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(cnt);if(e.target.dataset.count)cnt(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 obs.push(io);$$('.rv').forEach(el=>io.observe(el));$$('.clip').forEach(el=>io.observe(el.parentElement));
-function cnt(el){if(el._c)return;el._c=1;const to=+el.dataset.count,suf=el.dataset.suf||'';const t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+function cnt(el){if(el._c)return;el._c=1;const to=+el.dataset.count,suf=el.dataset.suf||'';const t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+suf;if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}
 
 /* ---- cursor + hover follow ---- */
 if(fine){
