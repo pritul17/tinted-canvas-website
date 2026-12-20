@@ -957,3 +957,27 @@ form.f .btn.wa.big{justify-self:stretch;justify-content:center;grid-column:1/-1}
   .art-s .facts span{font-size:11.5px;line-height:1.35;display:block;margin-top:4px}
 }
 .pc,.wk,.pj,.cs-im,.cs-tx{min-width:0}
+
+/* ---------- v12: one spacing rhythm for every section ---------- */
+:root{--sec:clamp(64px,8.5vw,128px)}
+.stm,.feat,.studio,.proc,.enq,.shop-body{padding-top:var(--sec)!important;padding-bottom:var(--sec)!important}
+.wallx{padding-top:0!important;padding-bottom:var(--sec)!important}
+.art-s{padding-top:clamp(20px,3vw,40px)!important;padding-bottom:var(--sec)!important}
+.art-s .tx{padding-top:clamp(28px,4vw,64px)!important;padding-bottom:0!important}
+.art-s .facts{margin-bottom:28px!important}
+.proc-h{margin-bottom:clamp(32px,4vw,64px)!important}
+.colin{padding-top:var(--sec)}
+.shop-head{padding-bottom:clamp(36px,4vw,60px)!important}
+@media (max-width:900px){.colin{padding:var(--sec) 0!important}}
+/* last element in a section never adds extra space */
+.stm>:last-child,.feat>:last-child,.studio>:last-child,.proc>:last-child,.enq>:last-child,.art-s .tx>:last-child{margin-bottom:0!important}
+.grid{padding-bottom:0!important}
+
+/* expertise */
+.xp{border-top:1px solid var(--border);padding-top:24px;margin-bottom:30px;display:grid;gap:16px}
+.xp h3{font:700 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.xp-g{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.xp-g small{font:600 13px Inter,sans-serif;color:var(--text);padding-top:7px}
+.xp-g ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.xp-g li{font-size:13px;color:var(--text2);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px}
+@media (max-width:560px){.xp-g{grid-template-columns:1fr;gap:8px}.xp-g small{padding-top:0}}
