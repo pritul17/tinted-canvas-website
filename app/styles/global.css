@@ -792,3 +792,18 @@ form.f .btn.wa.big{justify-self:stretch;justify-content:center;grid-column:1/-1}
 .creds li{font-size:13.5px;color:var(--band-text2);padding-left:22px;position:relative}
 .creds li::before{content:"✓";position:absolute;left:0;color:#3ddc84;font-weight:700}
 .creds b{color:var(--band-text);font-weight:600;margin-right:4px}
+
+/* ---------- studio: Behance project grid ---------- */
+.st-r{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);align-content:start}
+.st-r-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);font:600 13px Inter,sans-serif;color:var(--band-text2);letter-spacing:.04em}
+.st-r-head a{color:#F3A6C1}
+.pj,.pj:nth-child(even){width:auto;align-self:stretch}
+.pj.wide{grid-column:1/-1}
+.pj .im{border-radius:16px;overflow:hidden;background:#24161c}
+.pj img{width:100%;aspect-ratio:4/3;object-fit:cover;transform:none;transition:transform .9s var(--ease)}
+.pj.wide img{aspect-ratio:21/9}
+@media (hover:hover){.pj:hover img{transform:scale(1.05)}}
+.pj .ct{margin-top:12px;display:flex;flex-direction:column;gap:2px}
+.pj h3{font-size:clamp(17px,1.4vw,21px)}
+.pj .ct span{font-size:13px}
+@media (max-width:560px){.st-r{grid-template-columns:1fr 1fr;gap:12px}.pj h3{font-size:15px}.pj .ct span{font-size:12px}.pj.wide img{aspect-ratio:16/9}}
