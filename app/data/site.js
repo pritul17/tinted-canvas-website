@@ -5,7 +5,9 @@ export const site = {
   tagline: 'Art for spaces that deserve a story.',
   artist: 'Radhika',
   email: 'TODO_EMAIL',
-  city: 'Mumbai',
+  whatsapp: '918320788095', // +91 83207 88095
+  instagramDm: 'https://ig.me/m/the_tinted_canvas',
+  // Location is intentionally not shown anywhere on the site.
   shipsTo: 'Ships across India',
   instagram: 'https://www.instagram.com/the_tinted_canvas/',
   behance: 'https://www.behance.net/chaudhary261296',
