@@ -5,5 +5,6 @@ import { index, route } from '@react-router/dev/routes'
 export default [
   index('routes/Home.jsx'),
   route('shop', 'routes/Shop.jsx'),
+  route('work', 'routes/Work.jsx'),
   route('*', 'routes/NotFound.jsx'),
 ]
