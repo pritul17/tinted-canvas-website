@@ -1,6 +1,6 @@
 // Radhika's design (Design Studio) projects, taken from her Behance and LinkedIn.
 // `desc` is only filled where she wrote one; otherwise the project shows pictures only.
-// Images live in public/media/be/. The first image is the card cover.
+// Images live in public/media/work/. The first image is the card cover.
 
 export const workCats = [
   { slug: 'packaging', name: 'Packaging' },
@@ -9,7 +9,7 @@ export const workCats = [
   { slug: 'exhibition', name: 'Exhibition' },
 ]
 
-const be = (n) => `/media/be/${n}.webp`
+const be = (n) => `/media/work/${n}.webp`
 
 export const work = [
   {
