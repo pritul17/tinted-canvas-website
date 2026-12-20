@@ -289,7 +289,7 @@ export default function Shop() {
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: topHtml }} />
-      <main className="shop">
+      <main id="main" tabIndex={-1} className="shop">
         <section className="shop-head">
           <span className="eyebrow">Shop</span>
           <h1>All pieces, <span className="serif">made to order.</span></h1>
