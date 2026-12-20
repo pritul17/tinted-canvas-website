@@ -1,0 +1,30 @@
+# Netlify settings for Tinted Canvas.
+# Credits: production deploys cost credits; deploy previews (pull requests) are free.
+# So: work on branches + pull requests, merge to main only when a batch of changes is ready.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Optimised images and hashed JS/CSS never change, so browsers can cache them for a year.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+
+# Netlify serves dist/404.html automatically for unknown URLs.
