@@ -11,7 +11,7 @@ export const meta = () => [
   ...seo({
     image: '/og.jpg',
     description:
-      'Handmade Lippan mirror art, spiritual kundan art, rangoli and paintings, plus packaging, branding and exhibition design by graphic designer Radhika Vaishnav. Delivered across India.',
+      'Handmade Lippan mirror art, spiritual kundan art and paintings, plus packaging, branding and exhibition design by graphic designer Radhika Vaishnav. Delivered across India.',
   }),
   // Tells Google who the artist is and which profiles belong to her
   {
@@ -31,8 +31,8 @@ export const meta = () => [
 ]
 
 export const links = () => [
-  { rel: 'preload', as: 'image', href: '/media/scn/home.webp', media: '(min-width:901px)' },
-  { rel: 'preload', as: 'image', href: '/media/scn/home-m.webp', media: '(max-width:900px)' },
+  { rel: 'preload', as: 'image', href: '/media/art/radha-krishna-2.webp' },
+  { rel: 'preload', as: 'image', href: '/media/art/shrinathji-2.webp' },
 ]
 
 // The page markup lives in app/home/home.html (plain HTML, easy to edit).

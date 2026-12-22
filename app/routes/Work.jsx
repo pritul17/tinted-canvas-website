@@ -3,6 +3,7 @@ import { seo } from '../lib/seo'
 import { site } from '../data/site'
 import { work, workCats } from '../data/work'
 import { waLink } from '../lib/whatsapp'
+import { srcSet } from '../lib/img'
 import topHtml from '../partials/top.html?raw'
 import bottomHtml from '../partials/bottom.html?raw'
 import { initChrome } from '../partials/chrome'
@@ -66,12 +67,12 @@ function Viewer({ w, idx, total, onClose, onStep }) {
         </div>
         <div className="cs-body">
           <figure className="cs-im">
-            <img src={w.imgs[i]} alt={`${w.title}, ${w.type.toLowerCase()} by Radhika Vaishnav`} />
+            <img src={w.imgs[i]} srcSet={srcSet(w.imgs[i])} sizes="(max-width:860px) 100vw, 60vw" alt={`${w.title}, ${w.type.toLowerCase()} by Radhika Vaishnav`} />
             {w.imgs.length > 1 && (
               <div className="cs-th">
                 {w.imgs.map((src, n) => (
                   <button key={src} className={n === i ? 'on' : ''} onClick={() => setI(n)} aria-label={`Picture ${n + 1} of ${w.imgs.length}`}>
-                    <img src={src} alt="" />
+                    <img src={src.replace(/\.webp$/, '-480.webp')} alt="" />
                   </button>
                 ))}
               </div>
@@ -125,11 +126,11 @@ export default function Work() {
 
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: topHtml }} />
+      <div className="chrome-wrap" dangerouslySetInnerHTML={{ __html: topHtml }} />
       <main id="main" tabIndex={-1} className="shop work">
         <section className="shop-head">
           <span className="eyebrow">Design Studio</span>
-          <h1>Brands that get <span className="serif">picked up.</span></h1>
+          <h1>Brands that get <em className="serif">picked up.</em></h1>
           <p>Packaging, brand identity, print and exhibition design by Radhika for businesses across India. Tap a project to see it up close.</p>
           <div className="shop-try">
             <a className="btn p big" href={waLink(projectMessage(null))} target="_blank" rel="noopener">Start a project <i><Arrow /></i></a>
@@ -161,7 +162,7 @@ export default function Work() {
             {shown.map((w) => (
               <a className={`wk${w.wide ? " " + w.wide : ""}`} key={w.slug} href={`/work?p=${w.slug}`} onClick={(e) => { e.preventDefault(); show(w) }}>
                 <div className="wk-im">
-                  <img src={w.imgs[0]} alt={`${w.title}, ${w.type.toLowerCase()} by Radhika Vaishnav`} loading="lazy" />
+                  <img src={w.imgs[0]} srcSet={srcSet(w.imgs[0])} sizes="(max-width:760px) 50vw, 33vw" alt={`${w.title}, ${w.type.toLowerCase()} by Radhika Vaishnav`} loading="lazy" decoding="async" />
                   {w.imgs.length > 1 && <span className="wk-n">{w.imgs.length} pictures</span>}
                 </div>
                 <div className="wk-ct">

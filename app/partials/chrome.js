@@ -5,6 +5,10 @@ export function initChrome() {
   const $ = (s) => document.querySelector(s)
   const body = document.body
   const burger = $('#burger')
+  // Header height as a CSS variable, so sticky bars (shop filters) sit right under the header
+  const hdr = $('#hdr')
+  const setHH = () => { if (hdr) document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px') }
+  setHH(); addEventListener('resize', setHH, { signal })
   const toTop = (smooth = true) => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     if (window.__lenis) window.__lenis.scrollTo(0, { immediate: !smooth || reduce })
