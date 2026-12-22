@@ -64,7 +64,8 @@ function QuickView({ p, onClose, onStep, onWall }) {
         <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
         <div className={`qv-im im ${p.kind}`} style={{ '--t': cat.tint }}>
           {p.badge && <span className="badge">{p.badge}</span>}
-          <img src={pics[pi]} srcSet={srcSet(pics[pi])} sizes="(max-width:860px) 100vw, 50vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
+          <img className="qv-bg" src={pics[pi].replace(/\.webp$/, '-480.webp')} alt="" aria-hidden="true" />
+          <img className="qv-main" src={pics[pi]} srcSet={srcSet(pics[pi])} sizes="(max-width:860px) 100vw, 50vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
           {pics.length > 1 && (
             <div className="qv-th">
               {pics.map((src, n) => (
