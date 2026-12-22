@@ -11,7 +11,7 @@ export const meta = () => [
   ...seo({
     image: '/og.jpg',
     description:
-      'Handmade Lippan mirror art, spiritual kundan art and paintings, plus packaging, branding and exhibition design by graphic designer Radhika Vaishnav. Delivered across India.',
+      'Handicraft and art work by Radhika Vaishnav: Lippan mirror art, kundan, reusable rangoli, tealight holders and paintings, made by hand to order and delivered across India.',
   }),
   // Tells Google who the artist is and which profiles belong to her
   {
@@ -22,8 +22,8 @@ export const meta = () => [
       url: site.url,
       logo: `${site.url}/favicon.svg`,
       description: site.tagline,
-      founder: { '@type': 'Person', name: site.artistFull, jobTitle: 'Graphic Designer and Artist', sameAs: [site.instagram, site.behance, site.linkedin, site.youtube] },
-      sameAs: [site.instagram, site.behance, site.linkedin, site.youtube],
+      founder: { '@type': 'Person', name: site.artistFull, jobTitle: 'Artist', sameAs: [site.instagram, site.linkedin, site.youtube] },
+      sameAs: [site.instagram, site.linkedin, site.youtube],
       areaServed: 'IN',
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+91-83207-88095', availableLanguage: ['en', 'hi'] },
     },

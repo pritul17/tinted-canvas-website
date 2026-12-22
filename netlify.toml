@@ -33,3 +33,9 @@
     X-Frame-Options = "DENY"
 
 # Netlify serves dist/404.html automatically for unknown URLs.
+
+# The design-work page was removed; send old links to the shop.
+[[redirects]]
+  from = "/work"
+  to = "/shop"
+  status = 301

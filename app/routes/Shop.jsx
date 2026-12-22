@@ -13,7 +13,7 @@ export const meta = () =>
     path: '/shop',
     image: '/og.jpg',
     description:
-      'All handmade pieces by Radhika Vaishnav: Lippan mirror art, spiritual kundan art and paintings. Made to order, delivered across India. Try any piece at your home first.',
+      'All handmade pieces by Radhika Vaishnav: handicraft (Lippan mirror art, kundan, reusable rangoli, tealight holders) and art work (paintings). Made to order, delivered across India. Try any piece at your home first.',
   })
 
 const catOf = Object.fromEntries(categories.map((c) => [c.slug, c]))
@@ -364,7 +364,7 @@ export default function Shop() {
           <div className="shop-info">
             <div><b>How ordering works</b><p>Tap a piece, then Enquire on WhatsApp. Tell Radhika your size, colours and occasion, and she replies with a price and timeline.</p></div>
             <div><b>Delivery</b><p>Packed safely and shipped anywhere in India.</p></div>
-            <div><b>Brands and businesses</b><p>Looking for packaging or brand design? <a href="/work">See the Design Studio</a>.</p></div>
+            
           </div>
         </section>
       </main>
