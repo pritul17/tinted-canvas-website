@@ -404,3 +404,31 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:500}
  .t-how::before{width:70px;height:70px;left:-24px;top:16px}
  .shop-head::after{display:none}
 }
+
+/* ===== v17: header always attached, themed contact buttons ===== */
+.chrome-wrap{display:contents}
+.shop-bar{top:calc(var(--hh,72px) - 1px)!important;background:var(--bg)!important;border-bottom:1px solid var(--border)!important;box-shadow:0 8px 14px -12px rgba(58,56,24,.25)}
+.th::after{z-index:1}
+/* WhatsApp / Instagram / Behance in the brand palette, not app colours */
+.btn.wa{background:var(--olive)!important;color:#FBF4E4!important;border-color:var(--olive)!important}
+@media (hover:hover){.btn.wa:hover{background:var(--wine)!important;border-color:var(--wine)!important}}
+.btn.wa svg{color:var(--peach)}
+.th-ic{color:var(--olive)!important;background:var(--card)!important;border-color:var(--border)!important;transition:.25s}
+@media (hover:hover){.th-ic:hover{background:var(--olive)!important;color:#FBF4E4!important;border-color:var(--olive)!important}}
+.ccard i{color:#FBF4E4!important}
+.ccard.wa i{background:var(--olive)!important}.ccard.ig i{background:var(--mauve)!important}.ccard.be i{background:var(--dblue)!important}
+.ccard{background:#FFFBF2!important;border:1px solid var(--border)!important;box-shadow:none!important;transition:transform .25s,border-color .25s}
+@media (hover:hover){.ccard:hover{transform:translateY(-2px);border-color:var(--olive)!important}}
+.ccard small{color:var(--text3)!important}.ccard b,.ccard strong{color:var(--olive)!important}
+.mmenu{padding-top:calc(var(--hh,72px) + 36px)!important}
+/* Hart & Flora style scalloped top edge on the coloured bands */
+.t-try,.t-studio,.t-how,.tf{-webkit-mask:radial-gradient(13px at 50% 0,#0000 97%,#000) 0 0/26px 13px repeat-x,linear-gradient(#000 0 0) 0 12px/100% calc(100% - 12px) no-repeat;mask:radial-gradient(13px at 50% 0,#0000 97%,#000) 0 0/26px 13px repeat-x,linear-gradient(#000 0 0) 0 12px/100% calc(100% - 12px) no-repeat;margin-top:-12px}
+.tf{border-top:0!important}
+.th{background:var(--bg)!important}
+.th::after{background:radial-gradient(circle at 7px 0,var(--bg) 6px,transparent 6.5px) 0 0/14px 7px repeat-x!important}
+.shop-bar{top:calc(var(--hh,72px) - 1px)!important;z-index:30!important}
+body.mopen .ann{visibility:hidden}
+.mm-soc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 auto}
+.mm-soc a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font:600 14px/1 var(--sans);color:var(--olive);background:var(--peach-soft)}
+.mm-soc a:nth-child(2){background:var(--blue-soft)}.mm-soc a:nth-child(3){background:var(--mauve-soft)}.mm-soc a:nth-child(4){background:var(--sage-soft)}
+.mmenu{justify-content:flex-start!important}.mm-acts{margin-top:auto}

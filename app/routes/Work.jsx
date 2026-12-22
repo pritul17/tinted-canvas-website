@@ -126,7 +126,7 @@ export default function Work() {
 
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: topHtml }} />
+      <div className="chrome-wrap" dangerouslySetInnerHTML={{ __html: topHtml }} />
       <main id="main" tabIndex={-1} className="shop work">
         <section className="shop-head">
           <span className="eyebrow">Design Studio</span>

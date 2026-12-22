@@ -299,7 +299,7 @@ export default function Shop() {
 
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: topHtml }} />
+      <div className="chrome-wrap" dangerouslySetInnerHTML={{ __html: topHtml }} />
       <main id="main" tabIndex={-1} className="shop">
         <section className="shop-head">
           <span className="eyebrow">Shop</span>
