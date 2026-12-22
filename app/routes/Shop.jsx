@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { seo } from '../lib/seo'
 import { categories, products } from '../data/products'
+import { srcSet, thumb } from '../lib/img'
 import { waLink, pieceMessage } from '../lib/whatsapp'
 import topHtml from '../partials/top.html?raw'
 import bottomHtml from '../partials/bottom.html?raw'
@@ -63,11 +64,11 @@ function QuickView({ p, onClose, onStep, onWall }) {
         <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
         <div className={`qv-im im ${p.kind}`} style={{ '--t': cat.tint }}>
           {p.badge && <span className="badge">{p.badge}</span>}
-          <img src={pics[pi]} alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
+          <img src={pics[pi]} srcSet={srcSet(pics[pi])} sizes="(max-width:860px) 100vw, 50vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
           {pics.length > 1 && (
             <div className="qv-th">
               {pics.map((src, n) => (
-                <button key={src} className={n === pi ? 'on' : ''} onClick={() => setPi(n)} aria-label={`Photo ${n + 1} of ${pics.length}`}><img src={src} alt="" /></button>
+                <button key={src} className={n === pi ? 'on' : ''} onClick={() => setPi(n)} aria-label={`Photo ${n + 1} of ${pics.length}`}><img src={src.replace(/\.webp$/, '-480.webp')} alt="" /></button>
               ))}
             </div>
           )}
@@ -213,7 +214,7 @@ function TryAtHome({ initial, onClose, onPiece }) {
           {tryable.map((x) => (
             <button key={x.slug} role="option" aria-selected={x.slug === p.slug} className={x.slug === p.slug ? 'on' : ''}
                     onClick={() => choose(x)} title={x.name} style={{ '--t': catOf[x.category].tint }}>
-              <img src={x.tryImg || x.img} alt={x.name} />
+              <img src={thumb(x.tryImg || x.img)} alt={x.name} />
             </button>
           ))}
         </div>
@@ -302,7 +303,7 @@ export default function Shop() {
       <main id="main" tabIndex={-1} className="shop">
         <section className="shop-head">
           <span className="eyebrow">Shop</span>
-          <h1>All pieces, <span className="serif">made to order.</span></h1>
+          <h1>All pieces, <em className="serif">made to order.</em></h1>
           <p>Every piece is handmade by Radhika when you order it, so sizes and colours can be adjusted. Tap a piece to see it up close, or try it at your home first.</p>
           <div className="shop-try">
             <button className="btn p big" onClick={() => openWall(bySlug['jagannath'])}>✦ Try at your home <i><Arrow /></i></button>
@@ -337,7 +338,7 @@ export default function Shop() {
                 <div className={`im ${p.kind}`} style={{ '--t': catOf[p.category].tint }}>
                   {p.badge && <span className="badge">{p.badge}</span>}
                   {canPreview(p) && <span className="wall-tag">Try at home</span>}
-                  <img src={p.img} alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} loading="lazy" />
+                  <img src={p.img} srcSet={srcSet(p.img)} sizes="(max-width:760px) 50vw, 30vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} loading="lazy" decoding="async" />
                 </div>
                 <div className="ct">
                   <div>
