@@ -12,7 +12,7 @@ export const meta = () =>
     path: '/shop',
     image: '/og.jpg',
     description:
-      'All handmade pieces by Radhika Vaishnav: Lippan mirror art, spiritual kundan art, reusable rangoli and paintings. Made to order, delivered across India. Try any piece at your home first.',
+      'All handmade pieces by Radhika Vaishnav: Lippan mirror art, spiritual kundan art and paintings. Made to order, delivered across India. Try any piece at your home first.',
   })
 
 const catOf = Object.fromEntries(categories.map((c) => [c.slug, c]))
@@ -44,6 +44,9 @@ function useLockScroll(on) {
 /* ------------------------------------------------------------------ */
 function QuickView({ p, onClose, onStep, onWall }) {
   useLockScroll(true)
+  const pics = [p.img, ...(p.imgs || [])]
+  const [pi, setPi] = useState(0)
+  useEffect(() => setPi(0), [p.slug])
   useEffect(() => {
     const k = (e) => {
       if (e.key === 'Escape') onClose()
@@ -60,7 +63,14 @@ function QuickView({ p, onClose, onStep, onWall }) {
         <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
         <div className={`qv-im im ${p.kind}`} style={{ '--t': cat.tint }}>
           {p.badge && <span className="badge">{p.badge}</span>}
-          <img src={p.img} alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
+          <img src={pics[pi]} alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
+          {pics.length > 1 && (
+            <div className="qv-th">
+              {pics.map((src, n) => (
+                <button key={src} className={n === pi ? 'on' : ''} onClick={() => setPi(n)} aria-label={`Photo ${n + 1} of ${pics.length}`}><img src={src} alt="" /></button>
+              ))}
+            </div>
+          )}
           <div className="qv-nav">
             <button onClick={() => onStep(-1)} aria-label="Previous piece">←</button>
             <button onClick={() => onStep(1)} aria-label="Next piece">→</button>
@@ -296,7 +306,7 @@ export default function Shop() {
           <p>Every piece is handmade by Radhika when you order it, so sizes and colours can be adjusted. Tap a piece to see it up close, or try it at your home first.</p>
           <div className="shop-try">
             <button className="btn p big" onClick={() => openWall(bySlug['jagannath'])}>✦ Try at your home <i><Arrow /></i></button>
-            <span>Place any piece on your wall, or rangoli on your floor</span>
+            <span>Place any piece on your own wall before you order</span>
           </div>
           <ul className="shop-facts">
             <li><b>{products.length}</b> pieces</li>
