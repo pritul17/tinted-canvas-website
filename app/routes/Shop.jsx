@@ -353,7 +353,7 @@ export default function Shop() {
           <div className="shop-info">
             <div><b>How ordering works</b><p>Tap a piece, then Enquire on WhatsApp. Tell Radhika your size, colours and occasion, and she replies with a price and timeline.</p></div>
             <div><b>Delivery</b><p>Packed safely and shipped anywhere in India.</p></div>
-            <div><b>Brands and businesses</b><p>Looking for packaging or brand design? <a href="/#studio">See the Design Studio</a>.</p></div>
+            <div><b>Brands and businesses</b><p>Looking for packaging or brand design? <a href="/work">See the Design Studio</a>.</p></div>
           </div>
         </section>
       </main>

@@ -31,8 +31,8 @@ export const meta = () => [
 ]
 
 export const links = () => [
-  { rel: 'preload', as: 'image', href: '/media/scn/home.webp', media: '(min-width:901px)' },
-  { rel: 'preload', as: 'image', href: '/media/scn/home-m.webp', media: '(max-width:900px)' },
+  { rel: 'preload', as: 'image', href: '/media/scn/home.webp', media: '(min-width:761px)' },
+  { rel: 'preload', as: 'image', href: '/media/scn/home-m.webp', media: '(max-width:760px)' },
 ]
 
 // The page markup lives in app/home/home.html (plain HTML, easy to edit).
