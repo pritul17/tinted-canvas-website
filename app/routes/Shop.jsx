@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { seo } from '../lib/seo'
 import { categories, products } from '../data/products'
-import { srcSet, thumb } from '../lib/img'
+import { srcSet, thumb, card, cardSet } from '../lib/img'
 import { waLink, pieceMessage } from '../lib/whatsapp'
 import topHtml from '../partials/top.html?raw'
 import bottomHtml from '../partials/bottom.html?raw'
@@ -338,7 +338,7 @@ export default function Shop() {
                 <div className={`im ${p.kind}`} style={{ '--t': catOf[p.category].tint }}>
                   {p.badge && <span className="badge">{p.badge}</span>}
                   {canPreview(p) && <span className="wall-tag">Try at home</span>}
-                  <img src={p.img} srcSet={srcSet(p.img)} sizes="(max-width:760px) 50vw, 30vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} loading="lazy" decoding="async" />
+                  <img src={card(p.img)} srcSet={cardSet(p.img)} sizes="(max-width:760px) 50vw, 30vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} loading="lazy" decoding="async" />
                 </div>
                 <div className="ct">
                   <div>

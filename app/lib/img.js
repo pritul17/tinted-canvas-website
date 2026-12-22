@@ -6,3 +6,9 @@ export const srcSet = (src) => {
   return `${b}-480.webp 480w, ${b}-960.webp 960w, ${src} 1400w`
 }
 export const thumb = (src) => (/^\/media\/cut\//.test(src || '') ? src.replace(/\.webp$/, '-t.webp') : src)
+// Card images: a 4:5 crop of each product photo, framed on the piece (made by the card script).
+export const card = (src) => (/^\/media\/art\/[^/]+\.webp$/.test(src || '') ? src.replace('/media/art/', '/media/card/') : src)
+export const cardSet = (src) => {
+  const c = card(src)
+  return c === src ? undefined : `${c.slice(0, -5)}-480.webp 480w, ${c} 960w`
+}
