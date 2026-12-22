@@ -454,3 +454,14 @@ body.mopen .ann{visibility:hidden}
 .tp-im img,.pc .im.photo img,.tcol-im img{object-fit:cover;object-position:50% 50%}
 .qv-im.photo{background:var(--bg2)!important}
 .qv-im.photo img{object-fit:contain!important;background:var(--bg2)}
+/* v21: landscape room photo in Try at home; Shrinathji in Meet the artist */
+.t-try-im{aspect-ratio:4/3!important;max-width:none!important}
+.t-artist-im>img:first-child{object-position:50% 45%!important}
+/* v21b: product cards show the whole 4:5 card image, and text never pushes the grid wider */
+.pc .im.photo{aspect-ratio:4/5!important;padding:0!important}
+.pc .im.photo img{width:100%;height:100%;object-fit:cover}
+.grid>.pc,.shop-grid>.pc{min-width:0}
+.pc .ct small{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.grid,.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.pc .ct,.pc .ct small{min-width:0;max-width:100%}
+.pc .ct>*{min-width:0;max-width:100%}
