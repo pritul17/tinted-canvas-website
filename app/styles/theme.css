@@ -465,3 +465,17 @@ body.mopen .ann{visibility:hidden}
 @media (max-width:760px){.grid,.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .pc .ct,.pc .ct small{min-width:0;max-width:100%}
 .pc .ct>*{min-width:0;max-width:100%}
+/* v22: product pop-up — whole photo on a soft blurred copy, arrows at the sides, works on phones */
+.qv-im.photo{padding:0!important;overflow:hidden;isolation:isolate}
+.qv-im.photo .qv-bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover!important;filter:blur(26px) saturate(1.1)!important;opacity:.55;z-index:0;animation:none!important}
+.qv-im.photo .qv-main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;background:none!important;z-index:1}
+.qv-im .badge,.qv-nav,.qv-th{z-index:3!important}
+.qv-nav{left:0!important;right:0;bottom:auto!important;top:50%;transform:translateY(-50%);justify-content:space-between;padding:0 12px;pointer-events:none}
+.qv-nav button{pointer-events:auto;background:rgba(255,251,242,.9)!important;backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(40,30,10,.18)}
+@media (max-width:860px){
+ .qv-box{max-height:92vh!important}
+ .qv-im{min-height:0!important;height:min(58vh,460px);border-radius:24px 24px 0 0!important}
+ .qv-x{position:absolute;top:12px;right:12px;background:rgba(255,251,242,.92)!important}
+ .qv-th button{width:44px;height:44px}
+}
+.qv-im.photo .qv-th img{position:static!important;inset:auto;width:100%;height:100%;object-fit:cover!important;filter:none!important;animation:none!important}
