@@ -27,7 +27,7 @@ export function initHome() {
 
   /* ---- gentle reveals ---- */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.12 })
-  document.querySelectorAll('.rv, .t-sh, .t-ch, .tp, .tcol, .tw, .t-steps li, .t-artist-tx > *').forEach((el) => { el.classList.add('rv'); io.observe(el) })
+  document.querySelectorAll('.rv, .t-sh, .t-ch, .t-track, .tcol, .tw, .t-steps li, .t-artist-tx > *').forEach((el) => { el.classList.add('rv'); io.observe(el) })
 
   /* ---- enquiry form: save a copy (Netlify Forms), then open WhatsApp with the details ---- */
   const WA_NUMBER = '918320788095'
