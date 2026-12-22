@@ -11,6 +11,9 @@
     "preview": "npx serve build/client"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/mulish": "^5.3.1",
+    "@fontsource/sacramento": "^5.3.1",
     "gsap": "^3.15.1",
     "lenis": "^1.3.32",
     "motion": "^15.0.3",

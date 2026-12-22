@@ -1,15 +1,16 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse } from 'react-router'
+import '@fontsource/cormorant-garamond/latin-500.css'
+import '@fontsource/cormorant-garamond/latin-500-italic.css'
+import '@fontsource/cormorant-garamond/latin-600.css'
+import '@fontsource/mulish/latin-400.css'
+import '@fontsource/mulish/latin-600.css'
+import '@fontsource/mulish/latin-700.css'
+import '@fontsource/mulish/latin-800.css'
+import '@fontsource/sacramento/latin-400.css'
 import './styles/global.css'
 import './styles/theme.css'
 
-export const links = () => [
-  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-  { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-  {
-    rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@400;500;600;700;800&family=Sacramento&display=swap',
-  },
-]
+export const links = () => []
 
 // The HTML shell shared by every page (like a master layout template).
 export function Layout({ children }) {
