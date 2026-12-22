@@ -43,8 +43,8 @@ function useLockScroll(on) {
 /* ------------------------------------------------------------------ */
 /* Quick view: one piece, big image, one clear action                  */
 /* ------------------------------------------------------------------ */
-function QuickView({ p, onClose, onStep, onWall }) {
-  useLockScroll(true)
+function QuickView({ p, onClose, onStep, onWall, index, total }) {
+  useEffect(() => { scrollTo({ top: 0, behavior: 'auto' }) }, [p.slug])
   const pics = [p.img, ...(p.imgs || [])]
   const [pi, setPi] = useState(0)
   useEffect(() => setPi(0), [p.slug])
@@ -59,9 +59,16 @@ function QuickView({ p, onClose, onStep, onWall }) {
   }, [onClose, onStep])
   const cat = catOf[p.category]
   return (
-    <div className="qv" role="dialog" aria-modal="true" aria-label={p.name} onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <section className="qv pp" aria-label={p.name}>
+      <nav className="pp-bar" aria-label="Piece navigation">
+        <a href="/shop" className="pp-back" onClick={(e) => { e.preventDefault(); onClose() }}><span aria-hidden="true">←</span> All pieces</a>
+        <span className="pp-count">{index + 1} / {total}</span>
+        <span className="pp-steps">
+          <button onClick={() => onStep(-1)} aria-label="Previous piece">←</button>
+          <button onClick={() => onStep(1)} aria-label="Next piece">→</button>
+        </span>
+      </nav>
       <div className="qv-box" key={p.slug}>
-        <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
         <div className={`qv-im im ${p.kind}`} style={{ '--t': cat.tint }}>
           {p.badge && <span className="badge">{p.badge}</span>}
           <img className="qv-bg" src={pics[pi].replace(/\.webp$/, '-480.webp')} alt="" aria-hidden="true" />
@@ -73,14 +80,10 @@ function QuickView({ p, onClose, onStep, onWall }) {
               ))}
             </div>
           )}
-          <div className="qv-nav">
-            <button onClick={() => onStep(-1)} aria-label="Previous piece">←</button>
-            <button onClick={() => onStep(1)} aria-label="Next piece">→</button>
-          </div>
         </div>
         <div className="qv-tx">
           <small className="cat">{cat.name}</small>
-          <h2>{p.name}</h2>
+          <h1>{p.name}</h1>
           <p className="detail">{p.detail}</p>
           <p>{p.desc}</p>
           <ul className="qv-facts">
@@ -99,7 +102,7 @@ function QuickView({ p, onClose, onStep, onWall }) {
           <a className="qv-form" href={`/?piece=${encodeURIComponent(p.name)}&type=${encodeURIComponent(cat.type)}#enquire`}>Prefer a form? Fill the enquiry form</a>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -284,7 +287,13 @@ export default function Shop() {
 
   const pick = (f) => { setFilter(f); setQuery({ c: f === 'all' ? null : f }) }
   const show = (p) => { setOpen(p); setQuery({ p: p.slug, wall: null }) }
-  const close = useCallback(() => { setOpen(null); setQuery({ p: null, wall: null }) }, [])
+  const close = useCallback(() => {
+    setOpen((cur) => {
+      if (cur) requestAnimationFrame(() => document.getElementById(cur.slug)?.scrollIntoView({ block: 'center' }))
+      return null
+    })
+    setQuery({ p: null, wall: null })
+  }, [])
   const step = useCallback((d) => {
     setOpen((cur) => {
       const list = shown.length ? shown : products
@@ -302,23 +311,16 @@ export default function Shop() {
     <>
       <div className="chrome-wrap" dangerouslySetInnerHTML={{ __html: topHtml }} />
       <main id="main" tabIndex={-1} className="shop">
-        <section className="shop-head">
-          <span className="eyebrow">Shop</span>
-          <h1>All pieces, <em className="serif">made to order.</em></h1>
-          <p>Every piece is handmade by Radhika when you order it, so sizes and colours can be adjusted. Tap a piece to see it up close, or try it at your home first.</p>
-          <div className="shop-try">
-            <button className="btn p big" onClick={() => openWall(bySlug['jagannath'])}>✦ Try at your home <i><Arrow /></i></button>
-            <span>Place any piece on your own wall before you order</span>
+        {open && <QuickView p={open} onClose={close} onStep={step} onWall={openWall}
+          index={Math.max(0, (shown.length ? shown : products).findIndex((x) => x.slug === open.slug))} total={(shown.length ? shown : products).length} />}
+        <div hidden={!!open}>
+        <section className="shop-head compact">
+          <div className="sh-tx">
+            <h1>All pieces, <em className="serif">made to order.</em></h1>
+            <p>Handmade by Radhika when you order. Tap a piece to see it up close.</p>
           </div>
-          <ul className="shop-facts">
-            <li><b>{products.length}</b> pieces</li>
-            <li><b>100%</b> handmade</li>
-            <li><b>Pan-India</b> delivery</li>
-          </ul>
+          <button className="btn p sh-try" onClick={() => openWall(bySlug['jagannath'])}>✦ Try at your home</button>
         </section>
-        <div className="wave" aria-hidden="true" style={{ background: 'var(--band)' }}>
-          <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C220,85 420,0 700,35 C980,68 1200,5 1440,45 L1440,100 L0,100 Z" fill="var(--bg)" /></svg>
-        </div>
 
         <section className="shop-body">
           <div className="shop-bar" role="toolbar" aria-label="Filter pieces">
@@ -368,9 +370,9 @@ export default function Shop() {
             
           </div>
         </section>
+        </div>
       </main>
       <div dangerouslySetInnerHTML={{ __html: bottomHtml }} />
-      {open && <QuickView p={open} onClose={close} onStep={step} onWall={openWall} />}
       {wall && <TryAtHome initial={wall} onClose={closeWall} onPiece={tryPiece} />}
     </>
   )
