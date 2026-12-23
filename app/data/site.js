@@ -14,5 +14,5 @@ export const site = {
   
   linkedin: 'https://in.linkedin.com/in/radhika-vaishnav-2801b21b4',
   youtube: 'https://www.youtube.com/@kalabyradhika',
-  url: 'https://tinted-canvas-website.netlify.app', // TODO: change to the final domain when it is bought
+  url: import.meta.env.VITE_SITE_URL || 'https://tinted-canvas-website.netlify.app', // set per host at build time
 }
