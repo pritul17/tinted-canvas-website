@@ -25,12 +25,12 @@ export function initChrome() {
 
   // Logo: on the home page scroll back to the top instead of reloading
   $('.logo')?.addEventListener('click', (e) => {
-    if (location.pathname === '/') { e.preventDefault(); setMenu(false); history.replaceState(null, '', '/'); toTop() }
+    if (location.pathname === new URL(e.currentTarget.href).pathname) { e.preventDefault(); setMenu(false); history.replaceState(null, '', location.pathname); toTop() }
   }, { signal })
 
   // Highlight the current page in the menu
   document.querySelectorAll('[data-nav]').forEach((a) => {
-    if (location.pathname.replace(/\/$/, '') === a.dataset.nav) a.setAttribute('aria-current', 'page')
+    if (location.pathname.replace(/\/$/, '').endsWith(a.dataset.nav)) a.setAttribute('aria-current', 'page')
   })
 
   // Back to top button + floating WhatsApp

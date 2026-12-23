@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "npm run images && react-router dev",
     "images": "node scripts/optimize-images.mjs",
-    "build": "npm run images && react-router build && cp build/client/404/index.html build/client/404.html",
+    "build": "npm run images && react-router build && node scripts/rebase.mjs",
     "preview": "npx serve build/client"
   },
   "dependencies": {
