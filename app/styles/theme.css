@@ -514,3 +514,6 @@ body.mopen .ann{visibility:hidden}
  .shop-head.compact .sh-try{height:42px!important;margin-top:12px;font-size:12px!important;padding:0 18px!important}
 }
 .pp-bar,.qv.pp .qv-box{width:100%!important;max-width:1100px!important}
+/* v24: Radhika's new copy */
+.t-artist-tx p+p{margin-top:12px}
+.facts b{font-variant-numeric:lining-nums}
