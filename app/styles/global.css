@@ -936,7 +936,7 @@ form.f .btn.wa.big{justify-self:stretch;justify-content:center;grid-column:1/-1}
 .st-r{align-items:stretch}
 .pj .ct h3{min-height:2.4em}
 @media (min-width:761px){.pj .ct h3{min-height:0}}
-/* ---------- v11: phone hero — artwork band on top, words below, never overlapping ---------- */
+/* ---------- v11: phone hero, artwork band on top, words below, never overlapping ---------- */
 @media (max-width:900px){
   .hero{min-height:660px}
   .stage{top:-3%}

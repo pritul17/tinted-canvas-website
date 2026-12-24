@@ -64,19 +64,19 @@ function QuickView({ p, onClose, onStep, onWall, index, total }) {
         <a href="/shop" className="pp-back" onClick={(e) => { e.preventDefault(); onClose() }}><span aria-hidden="true">←</span> All pieces</a>
         <span className="pp-count">{index + 1} / {total}</span>
         <span className="pp-steps">
-          <button onClick={() => onStep(-1)} aria-label="Previous piece">←</button>
-          <button onClick={() => onStep(1)} aria-label="Next piece">→</button>
+          <button type="button" onClick={() => onStep(-1)} aria-label="Previous piece">←</button>
+          <button type="button" onClick={() => onStep(1)} aria-label="Next piece">→</button>
         </span>
       </nav>
       <div className="qv-box" key={p.slug}>
         <div className={`qv-im im ${p.kind}`} style={{ '--t': cat.tint }}>
           {p.badge && <span className="badge">{p.badge}</span>}
           <img className="qv-bg" src={pics[pi].replace(/\.webp$/, '-480.webp')} alt="" aria-hidden="true" />
-          <img className="qv-main" src={pics[pi]} srcSet={srcSet(pics[pi])} sizes="(max-width:860px) 100vw, 50vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
+          <img className="qv-main" fetchPriority="high" src={pics[pi]} srcSet={srcSet(pics[pi])} sizes="(max-width:860px) 100vw, 50vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} />
           {pics.length > 1 && (
             <div className="qv-th">
               {pics.map((src, n) => (
-                <button key={src} className={n === pi ? 'on' : ''} onClick={() => setPi(n)} aria-label={`Photo ${n + 1} of ${pics.length}`}><img src={src.replace(/\.webp$/, '-480.webp')} alt="" /></button>
+                <button type="button" key={src} className={n === pi ? 'on' : ''} onClick={() => setPi(n)} aria-label={`Photo ${n + 1} of ${pics.length}`}><img src={src.replace(/\.webp$/, '-480.webp')} alt="" /></button>
               ))}
             </div>
           )}
@@ -94,7 +94,7 @@ function QuickView({ p, onClose, onStep, onWall, index, total }) {
           <div className="qv-acts">
             <a className="btn wa big" href={waLink(pieceMessage(p, cat.name))} target="_blank" rel="noopener"><WaIcon /> Enquire on WhatsApp</a>
             {canPreview(p) && (
-              <button className="btn l big" onClick={() => onWall(p)}>
+              <button type="button" className="btn l big" onClick={() => onWall(p)}>
                 <span className="wall-ico" aria-hidden="true">✦</span> Try it at your home
               </button>
             )}
@@ -212,11 +212,11 @@ function TryAtHome({ initial, onClose, onPiece }) {
       <div className="wp-box">
         <header className="wp-head">
           <div><small className="cat">Try at your home</small><h2>{p.name} {mode === 'floor' ? 'on your floor' : 'on your wall'}</h2></div>
-          <button className="qv-x" onClick={onClose} aria-label="Close">✕</button>
+          <button type="button" className="qv-x" onClick={onClose} aria-label="Close">✕</button>
         </header>
         <div className="wp-pieces" role="listbox" aria-label="Choose a piece">
           {tryable.map((x) => (
-            <button key={x.slug} role="option" aria-selected={x.slug === p.slug} className={x.slug === p.slug ? 'on' : ''}
+            <button type="button" key={x.slug} role="option" aria-selected={x.slug === p.slug} className={x.slug === p.slug ? 'on' : ''}
                     onClick={() => choose(x)} title={x.name} style={{ '--t': catOf[x.category].tint }}>
               <img src={thumb(x.tryImg || x.img)} alt={x.name} />
             </button>
@@ -239,7 +239,7 @@ function TryAtHome({ initial, onClose, onPiece }) {
         <div className="wp-ctrl">
           <div className="wp-rooms">
             {SCENES[mode].map((r) => (
-              <button key={r.id} className={!usingOwn && scene.id === r.id ? 'on' : ''} onClick={() => pickScene(r)}>{r.name}</button>
+              <button type="button" key={r.id} className={!usingOwn && scene.id === r.id ? 'on' : ''} onClick={() => pickScene(r)}>{r.name}</button>
             ))}
             <label className={`up ${usingOwn ? 'on' : ''}`}>
               <input type="file" accept="image/*" capture="environment" onChange={onFile} />
@@ -257,7 +257,7 @@ function TryAtHome({ initial, onClose, onPiece }) {
             )}
           </div>
           <div className="wp-acts">
-            <button className="btn l" onClick={download}>Download image</button>
+            <button type="button" className="btn l" onClick={download}>Download image</button>
             <a className="btn wa" href={waLink(msg)} target="_blank" rel="noopener"><WaIcon /> Enquire on WhatsApp</a>
           </div>
           <p className="wp-note">Your photo stays on your device. Nothing is uploaded.</p>
@@ -319,15 +319,15 @@ export default function Shop() {
             {open ? <p className="sh-h1" aria-hidden="true">All pieces, <em className="serif">made to order.</em></p> : <h1>All pieces, <em className="serif">made to order.</em></h1>}
             <p>Handmade by Radhika when you order. Tap a piece to see it up close.</p>
           </div>
-          <button className="btn p sh-try" onClick={() => openWall(bySlug['jagannath'])}>✦ Try at your home</button>
+          <button type="button" className="btn p sh-try" onClick={() => openWall(bySlug['jagannath'])}>✦ Try at your home</button>
         </section>
 
         <section className="shop-body">
           <div className="shop-bar" role="toolbar" aria-label="Filter pieces">
             <div className="chips">
-              <button className={filter === 'all' ? 'on' : ''} onClick={() => pick('all')}>All <span>{products.length}</span></button>
+              <button type="button" className={filter === 'all' ? 'on' : ''} onClick={() => pick('all')}>All <span>{products.length}</span></button>
               {categories.map((c) => (
-                <button key={c.slug} className={filter === c.slug ? 'on' : ''} onClick={() => pick(c.slug)}>
+                <button type="button" key={c.slug} className={filter === c.slug ? 'on' : ''} onClick={() => pick(c.slug)}>
                   {c.name} <span>{products.filter((p) => p.category === c.slug).length}</span>
                 </button>
               ))}
@@ -335,13 +335,13 @@ export default function Shop() {
           </div>
 
           <div className="grid shop-grid">
-            {shown.map((p) => (
+            {shown.map((p, i) => (
               <a className="pc sp" key={p.slug} id={p.slug} href={`/shop?p=${p.slug}`}
                  onClick={(e) => { e.preventDefault(); show(p) }}>
                 <div className={`im ${p.kind}`} style={{ '--t': catOf[p.category].tint }}>
                   {p.badge && <span className="badge">{p.badge}</span>}
                   {canPreview(p) && <span className="wall-tag">Try at home</span>}
-                  <img src={card(p.img)} srcSet={cardSet(p.img)} sizes="(max-width:760px) 50vw, 30vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} loading="lazy" decoding="async" />
+                  <img src={card(p.img)} srcSet={cardSet(p.img)} sizes="(max-width:760px) 50vw, 30vw" alt={`${p.name}, ${p.detail} by Radhika Vaishnav`} width="960" height="1200" loading={i < 4 ? 'eager' : 'lazy'} fetchPriority={i < 2 ? 'high' : 'auto'} decoding="async" />
                 </div>
                 <div className="ct">
                   <div>
