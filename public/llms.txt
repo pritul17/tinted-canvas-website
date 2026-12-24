@@ -1,0 +1,23 @@
+# Tinted Canvas, art by Radhika
+
+> Tinted Canvas is the studio of Radhika Vaishnav, an Indian artist who makes handicraft (Lippan mirror art, kundan and pearl work, reusable rangoli, tealight holders, hand-painted decor) and art work (acrylic and spiritual paintings) by hand, to order, and delivers across India. Prices are on enquiry through WhatsApp or Instagram.
+
+## Core pages
+
+- [Home](https://pritul17.github.io/tinted-canvas-website/): the studio, most loved pieces, how ordering works and the enquiry form
+- [Shop: all pieces](https://pritul17.github.io/tinted-canvas-website/shop): every piece with photos and descriptions, price on enquiry
+- [Handicraft](https://pritul17.github.io/tinted-canvas-website/shop?c=handicraft): mirror art, kundan, rangoli, tealight holders and decor
+- [Art work](https://pritul17.github.io/tinted-canvas-website/shop?c=art): paintings and spiritual art
+- [Try at home](https://pritul17.github.io/tinted-canvas-website/shop?try=1): place a piece on a photo of your own wall before ordering
+- [Meet the artist](https://pritul17.github.io/tinted-canvas-website/#artist): about Radhika Vaishnav and her expertise
+
+## How to order
+
+- Every piece is made to order; size and colours can be adjusted.
+- Enquire on WhatsApp (+91 83207 88095) or Instagram (@the_tinted_canvas). Radhika replies with a price and timeline.
+- Delivery is across India only.
+
+## Profiles
+
+- [Instagram](https://www.instagram.com/the_tinted_canvas/)
+- [YouTube](https://www.youtube.com/@kalabyradhika)

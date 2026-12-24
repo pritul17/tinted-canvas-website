@@ -432,7 +432,7 @@ body.mopen .ann{visibility:hidden}
 .mm-soc a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font:600 14px/1 var(--sans);color:var(--olive);background:var(--peach-soft)}
 .mm-soc a:nth-child(2){background:var(--blue-soft)}.mm-soc a:nth-child(3){background:var(--mauve-soft)}.mm-soc a:nth-child(4){background:var(--sage-soft)}
 .mmenu{justify-content:flex-start!important}.mm-acts{margin-top:auto}
-/* v18: steady slider — no per-card reveal, no vertical wobble while swiping */
+/* v18: steady slider, no per-card reveal, no vertical wobble while swiping */
 .t-track{overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .tp{opacity:1!important;transform:none!important}
 .t-artist-im>img:first-child{object-position:50% 60%}
@@ -465,7 +465,7 @@ body.mopen .ann{visibility:hidden}
 @media (max-width:760px){.grid,.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .pc .ct,.pc .ct small{min-width:0;max-width:100%}
 .pc .ct>*{min-width:0;max-width:100%}
-/* v22: product pop-up — whole photo on a soft blurred copy, arrows at the sides, works on phones */
+/* v22: product pop-up, whole photo on a soft blurred copy, arrows at the sides, works on phones */
 .qv-im.photo{padding:0!important;overflow:hidden;isolation:isolate}
 .qv-im.photo .qv-bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover!important;filter:blur(26px) saturate(1.1)!important;opacity:.55;z-index:0;animation:none!important}
 .qv-im.photo .qv-main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;background:none!important;z-index:1}
@@ -530,3 +530,7 @@ body.mopen .ann{visibility:hidden}
 .qv-form{display:flex!important;align-items:center;justify-content:center;min-height:44px;margin-top:6px!important}
 .shop-head.compact .sh-h1{font:500 clamp(30px,4vw,52px)/1.05 var(--serif-d);color:var(--olive);margin:0 0 8px}
 .wp-size input[type=range]{height:36px;cursor:pointer}
+
+/* v27: behaviour-only fixes from the web-quality audit (nothing visible changes) */
+#top,#works,#collections,#studio,#how,#artist,#enquire,#main{scroll-margin-top:calc(var(--hh,72px) + 16px)}
+a,button,label,input,select,textarea,summary{touch-action:manipulation}
