@@ -309,7 +309,7 @@ export default function Shop() {
   const show = (p) => { setOpen(p); setQuery({ p: p.slug, wall: null }) }
   const close = useCallback(() => {
     setOpen((cur) => {
-      if (cur) requestAnimationFrame(() => document.getElementById(cur.slug)?.scrollIntoView({ block: 'center' }))
+      if (cur) requestAnimationFrame(() => { const el = document.getElementById(cur.slug); el?.scrollIntoView({ block: 'center' }); el?.focus({ preventScroll: true }) })
       return null
     })
     setQuery({ p: null, wall: null })
