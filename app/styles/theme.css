@@ -517,3 +517,8 @@ body.mopen .ann{visibility:hidden}
 /* v24: Radhika's new copy */
 .t-artist-tx p+p{margin-top:12px}
 .facts b{font-variant-numeric:lining-nums}
+/* v25: hero eyebrow + footer tagline */
+.t-hero-tx .t-eyebrow{display:block;font:700 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--peach);margin-bottom:14px}
+.tf-tag{font:italic 500 20px/1.3 var(--serif-d)!important;color:var(--peach)!important;margin-top:10px!important}
+@media (max-width:560px){.t-hero-tx .t-eyebrow{font-size:10.5px;letter-spacing:.18em}}
+.t-hero-tx .t-eyebrow{text-shadow:0 1px 10px rgba(30,20,5,.7)}

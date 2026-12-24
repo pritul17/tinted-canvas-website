@@ -21,7 +21,7 @@ export const products = [
     detail: 'Lippan mirror art · wall piece', desc: 'Lord Jagannath in clay relief on a lotus-petal base, set by hand with mirrors, kundan stones, pearls and gold detailing.' },
   { slug: 'shrinathji', name: 'Shrinathji', category: 'handicraft', badge: 'Bestseller', kind: 'photo', img: art('shrinathji'), imgs: [art('shrinathji-2')], place: 'wall', tryImg: cut('shrinathji'),
     detail: 'Kundan, pearls & gold · large panel', desc: 'Shrinathji under a gold-work arch, dressed in kundan, pearls and stones, with painted lotuses and a hand-set mirror border.' },
-  { slug: 'radha-krishna', name: 'Radha Krishna', category: 'art', badge: 'New', kind: 'photo', img: art('radha-krishna'), imgs: [art('radha-krishna-room'), art('radha-krishna-2')], place: 'wall', tryImg: cut('radha-krishna'),
+  { slug: 'radha-krishna', name: 'Radha Krishna', category: 'art', badge: 'New', kind: 'photo', img: art('radha-krishna-2'), imgs: [art('radha-krishna-room')], place: 'wall', tryImg: cut('radha-krishna'),
     detail: 'Acrylic on canvas · embellished', desc: 'Radha and Krishna in a palace jharokha above a lotus pond, with swans and cows, painted in acrylic and finished with metal flower embellishments.' },
   { slug: 'lakshmi-charan', name: 'Lakshmi charan', category: 'handicraft', kind: 'photo', img: art('lakshmi-charan'), place: 'wall', tryImg: cut('lakshmi-charan'),
     detail: 'Lippan art · round wall piece', desc: 'Goddess Lakshmi’s footsteps at the heart of a sun of mirror petals, ringed with pink lotuses on a deep purple base.' },
