@@ -10,7 +10,10 @@ import '@fontsource/sacramento/latin-400.css'
 import './styles/global.css'
 import './styles/theme.css'
 
-export const links = () => []
+import serifItalic from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2?url'
+
+// Preload the italic used in hero and page intros so the text doesn't re-wrap when it arrives
+export const links = () => [{ rel: 'preload', href: serifItalic, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' }]
 
 // The HTML shell shared by every page (like a master layout template).
 export function Layout({ children }) {
