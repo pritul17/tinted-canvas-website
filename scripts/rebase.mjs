@@ -21,7 +21,7 @@ if (!base) process.exit(0)
 const exts = /\.(html|js|css|webmanifest|xml|txt)$/
 // A "/" that starts one of our own paths. Only rewritten right after a quote or backtick
 // (or after ", " inside a srcset list), so regular expressions in library code are left alone.
-const own = '(?:media|img|shop|og\\.jpg|site\\.webmanifest|favicon|apple-touch-icon|icon-512|sitemap|robots|#|\\?)'
+const own = '(?:media|img|shop|privacy|terms|og\\.jpg|og\/|llms|site\\.webmanifest|favicon|apple-touch-icon|icon-512|sitemap|robots|#|\\?)'
 const paths = new RegExp('(["\'`])\\/(?=' + own + ')', 'g')
 const srcsetPaths = /(\d+w, )\/(?=media\/)/g
 const cssPaths = /url\(\/(?=media|img)/g

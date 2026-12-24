@@ -10,7 +10,7 @@ export const pieceMessage = (p, catName) =>
     '*New enquiry from the Tinted Canvas website*',
     '',
     `*Piece:* ${p.name} (${catName})`,
-    `*Link:* ${site.url}/shop?p=${p.slug}`,
+    `*Link:* ${site.url}/shop/${p.slug}`,
     '',
     'Could you share the price, size options and timeline? Thank you!',
   ].join('\n')

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useParams } from 'react-router'
 import { seo } from '../lib/seo'
 import { categories, products } from '../data/products'
 import { srcSet, thumb, card, cardSet } from '../lib/img'
@@ -7,27 +8,43 @@ import topHtml from '../partials/top.html?raw'
 import bottomHtml from '../partials/bottom.html?raw'
 import { initChrome } from '../partials/chrome'
 
-export const meta = () =>
-  seo({
+const catOf = Object.fromEntries(categories.map((c) => [c.slug, c]))
+const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]))
+
+export const meta = ({ params }) => {
+  const p = params?.slug && bySlug[params.slug]
+  if (p) {
+    const cat = catOf[p.category]
+    return seo({
+      title: `${p.name}, ${p.detail.split(' · ')[0]}`,
+      path: `/shop/${p.slug}`,
+      image: `/og/${p.slug}.jpg`,
+      description: `${p.desc} Handmade by Radhika Vaishnav to order. ${cat.name}, price on enquiry, delivered across India.`,
+    })
+  }
+  return seo({
     title: 'Shop',
     path: '/shop',
     image: '/og.jpg',
     description:
       'All handmade pieces by Radhika Vaishnav: handicraft (Lippan mirror art, kundan, reusable rangoli, tealight holders) and art work (paintings). Made to order, delivered across India. Try any piece at your home first.',
   })
+}
 
-const catOf = Object.fromEntries(categories.map((c) => [c.slug, c]))
-const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]))
 const canPreview = (p) => Boolean(p.place) // pieces with a clean cut-out can be tried at home
 
 const Arrow = () => <svg width="12" height="12" aria-hidden="true"><use href="#ar" /></svg>
 const WaIcon = () => <svg width="20" height="20" aria-hidden="true"><use href="#wa" /></svg>
 
+// The open piece goes in the path (/shop/jagannath), everything else in the query (?c=, ?try=)
+let currentSlug = null
 function setQuery(params) {
   const q = new URLSearchParams(location.search)
-  Object.entries(params).forEach(([k, v]) => (v ? q.set(k, v) : q.delete(k)))
+  if ('p' in params) currentSlug = params.p || null
+  q.delete('p')
+  Object.entries(params).forEach(([k, v]) => { if (k !== 'p') v ? q.set(k, v) : q.delete(k) })
   const s = q.toString()
-  history.replaceState(null, '', '/shop' + (s ? '?' + s : ''))
+  history.replaceState(null, '', (currentSlug ? `/shop/${currentSlug}` : '/shop') + (s ? '?' + s : ''))
 }
 
 function useLockScroll(on) {
@@ -269,13 +286,16 @@ function TryAtHome({ initial, onClose, onPiece }) {
 
 /* ------------------------------------------------------------------ */
 export default function Shop() {
+  const { slug } = useParams()
   const [filter, setFilter] = useState('all')
-  const [open, setOpen] = useState(null) // product in quick view
+  const [open, setOpen] = useState(() => (slug && bySlug[slug]) || null) // open piece (prerendered on /shop/slug)
   const [wall, setWall] = useState(null) // product in wall preview
 
   useEffect(() => {
     const q = new URLSearchParams(location.search)
-    const c = q.get('c'), p = bySlug[q.get('p')]
+    const c = q.get('c'), p = bySlug[slug] || bySlug[q.get('p')]
+    currentSlug = p ? p.slug : null
+    if (p && q.get('p')) setQuery({ p: p.slug }) // tidy an old ?p= link into /shop/slug
     if (c && catOf[c]) setFilter(c)
     const tryIt = q.get('try') || q.get('wall')
     if (tryIt) setWall(p && canPreview(p) ? p : bySlug['jagannath'])
@@ -336,7 +356,7 @@ export default function Shop() {
 
           <div className="grid shop-grid">
             {shown.map((p, i) => (
-              <a className="pc sp" key={p.slug} id={p.slug} href={`/shop?p=${p.slug}`}
+              <a className="pc sp" key={p.slug} id={p.slug} href={`/shop/${p.slug}`}
                  onClick={(e) => { e.preventDefault(); show(p) }}>
                 <div className={`im ${p.kind}`} style={{ '--t': catOf[p.category].tint }}>
                   {p.badge && <span className="badge">{p.badge}</span>}

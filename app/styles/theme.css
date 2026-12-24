@@ -9,7 +9,7 @@
   --peach-soft:#F8E0B8;--orange-soft:#F5C9A2;--sage-soft:#D8D8B5;--blue-soft:#CFD8E1;--mauve-soft:#E6CFDA;
 
   --bg:#F8F2E5;--bg2:#EFE5CF;--card:#FFFBF2;--border:rgba(94,92,45,.18);
-  --text:#3A3818;--text2:#5B5937;--text3:#807D5C;
+  --text:#3A3818;--text2:#5B5937;--text3:#6B6847;
   --accent:#641D32;--accent2:#5A1A2D;--accent-soft:#F4E2DF;--gold:#C98A2E;
   --band:#535126;--band2:#4F4D25;--band-text:#FBF4E4;--band-text2:rgba(251,244,228,.74);
   --radius:14px;--radius-lg:18px;
@@ -534,3 +534,17 @@ body.mopen .ann{visibility:hidden}
 /* v27: behaviour-only fixes from the web-quality audit (nothing visible changes) */
 #top,#works,#collections,#studio,#how,#artist,#enquire,#main{scroll-margin-top:calc(var(--hh,72px) + 16px)}
 a,button,label,input,select,textarea,summary{touch-action:manipulation}
+/* v28: Privacy and Terms pages, footer legal links */
+.tf-legal{display:inline-flex;gap:18px}
+.tf-legal a{display:inline-flex;align-items:center;min-height:32px}
+.legal{max-width:760px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--pad) clamp(56px,8vw,96px)}
+.legal-head{text-align:center;margin-bottom:clamp(28px,4vw,44px)}
+.legal-head h1{font-size:clamp(40px,6vw,64px);color:var(--olive);margin:4px 0 10px}
+.legal-date{font-size:13px;color:var(--text3)}
+.legal-lead{font:italic 500 clamp(19px,2vw,22px)/1.45 var(--serif-d);color:var(--text);margin-bottom:12px}
+.legal-body h2{font-size:clamp(24px,3vw,30px);color:var(--olive);margin:34px 0 10px}
+.legal-body p,.legal-body li{font-size:16px;line-height:1.7;color:var(--text2)}
+.legal-body ul{padding-left:20px;display:grid;gap:6px;list-style:disc}
+.legal-body a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.legal-body b{color:var(--text)}
+.pc.cta .eyebrow{color:var(--peach)!important}

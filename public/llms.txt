@@ -9,6 +9,8 @@
 - [Handicraft](https://pritul17.github.io/tinted-canvas-website/shop?c=handicraft): mirror art, kundan, rangoli, tealight holders and decor
 - [Art work](https://pritul17.github.io/tinted-canvas-website/shop?c=art): paintings and spiritual art
 - [Try at home](https://pritul17.github.io/tinted-canvas-website/shop?try=1): place a piece on a photo of your own wall before ordering
+- [Privacy](https://pritul17.github.io/tinted-canvas-website/privacy): no cookies or tracking; enquiries go straight to WhatsApp
+- [Terms](https://pritul17.github.io/tinted-canvas-website/terms): how made-to-order pieces, prices and delivery work
 - [Meet the artist](https://pritul17.github.io/tinted-canvas-website/#artist): about Radhika Vaishnav and her expertise
 
 ## How to order
