@@ -316,7 +316,7 @@ export default function Shop() {
         <div hidden={!!open}>
         <section className="shop-head compact">
           <div className="sh-tx">
-            <h1>All pieces, <em className="serif">made to order.</em></h1>
+            {open ? <p className="sh-h1" aria-hidden="true">All pieces, <em className="serif">made to order.</em></p> : <h1>All pieces, <em className="serif">made to order.</em></h1>}
             <p>Handmade by Radhika when you order. Tap a piece to see it up close.</p>
           </div>
           <button className="btn p sh-try" onClick={() => openWall(bySlug['jagannath'])}>✦ Try at your home</button>

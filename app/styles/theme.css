@@ -522,3 +522,11 @@ body.mopen .ann{visibility:hidden}
 .tf-tag{font:italic 500 20px/1.3 var(--serif-d)!important;color:var(--peach)!important;margin-top:10px!important}
 @media (max-width:560px){.t-hero-tx .t-eyebrow{font-size:10.5px;letter-spacing:.18em}}
 .t-hero-tx .t-eyebrow{text-shadow:0 1px 10px rgba(30,20,5,.7)}
+/* v26: audit fixes */
+.tf .tf-h{font:800 12px/1 var(--sans)!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:var(--peach);margin:0 0 16px}
+.tp-b,.pc .badge,.pc .tag,.pc [class*=try],.wall-tag{font-size:11px!important}
+.t-hero-tx .t-eyebrow{font-size:11.5px}
+@media (max-width:560px){.t-hero-tx .t-eyebrow{font-size:11px}}
+.qv-form{display:flex!important;align-items:center;justify-content:center;min-height:44px;margin-top:6px!important}
+.shop-head.compact .sh-h1{font:500 clamp(30px,4vw,52px)/1.05 var(--serif-d);color:var(--olive);margin:0 0 8px}
+.wp-size input[type=range]{height:36px;cursor:pointer}
