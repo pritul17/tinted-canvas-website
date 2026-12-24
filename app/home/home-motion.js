@@ -35,7 +35,6 @@ export function initHome() {
   form?.addEventListener('submit', (e) => {
     e.preventDefault()
     const fd = new FormData(form), v = (k) => (fd.get(k) || '').toString().trim()
-    fetch('/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() }).catch(() => {})
     const rows = [
       `*Name:* ${v('name')}`,
       `*Interested in:* ${v('type')}`,
